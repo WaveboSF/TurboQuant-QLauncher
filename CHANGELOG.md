@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.55
+
+- The redesigned main window groups engine selection, launch controls and display options. Model cards have more space, and the colors distinguish selected, available and unavailable controls. An engine hint appears after a five-second hover.
+- Select a model or device with one click to see available memory. Double-click or use **Start** to load it. Loading has a moving blue indicator. **Ready** turns green when the server answers.
+- **Setup** opens in its own movable, resizable window. It groups models, runtimes and connection settings, finds nested server builds on the first folder selection, and includes searchable **Help** with per-model suggestions.
+- Upstream llama.cpp and TurboQuant forks have separate engine buttons and build lists. The TurboQuant view groups KV-cache, Layer-Adaptive and benchmark controls.
+- **Browser** can open a local quick chat for a ready text server that provides a chat API without a web page. Supported CUDA build and context checks also account for prediction memory and an attached projector.
+
 ## 1.54
 
 - Added support for compatible Inkling profiles through separately installed [Xolotl](https://github.com/Indras-Mirror/Xolotl); tested on Linux, with Windows support not yet verified.
