@@ -2,6 +2,8 @@
 
 ## 1.56
 
+- **Installer refresh (Linux 1.56-6, Windows r8).** The **Port** button shows the port in use. QLauncher checks the proposed port before asking to restart the same text model on the same device. A busy port or a cancelled change leaves the model running. A separate Vision server keeps serving during the switch.
+- At **Ready**, **Copy API URL** copies the new base URL including `/v1`. QLauncher saves the new port after a successful restart. If startup fails, it offers to restart on the previous port.
 - Flash-Next / Strata now offers **Comb.GPU** for compatible profiles on multiple NVIDIA GPUs. Select the group on the model card to let Strata choose the layer split at startup.
 - Supported Strata profiles expose **Off**, **Low**, **Medium** and **High** reasoning levels before launch. **Auto** indicates the profile has no explicit level. With a running server, **Next reasoning** saves the level for the next launch. Chat clients can supply their own level per request.
 - Fixed a profile-selection error that could prevent a second Strata profile from starting after an edit to its reasoning level.

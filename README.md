@@ -8,13 +8,14 @@ Choose a model, an inference server and a device in one window. QLauncher helps 
 
 | Platform | Download | Installation |
 | --- | --- | --- |
-| Windows x64 | [Windows installer (.msi)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.56/TurboQuant_QLauncher-Windows-1.56-Setup-r7-x64.msi) | Open the MSI, choose the program folder, and select **Install** or **Update**. |
+| Windows x64 | [Windows installer (.msi)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.56/TurboQuant_QLauncher-Windows-1.56-Setup-r8-x64.msi) | Open the MSI, choose the program folder, and select **Install** or **Update**. |
 | Linux x86-64 (Ubuntu 24.04 or a compatible DEB distribution, glibc 2.39+) | [Linux package (.deb)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.56/TurboQuant_QLauncher-Linux-1.56-amd64.deb) | Open the DEB in your package manager and select **Install**. |
 
 The native launcher manages separately installed models and inference servers.
 
 ## What's new in 1.56
 
+- **Change the text API port while a model is running.** Select **Port**, enter the new port and confirm the restart. If the port is busy or you cancel, the model keeps serving on its current port. At **Ready**, select **Copy API URL** and paste the new base URL into your chat client.
 - **See when the model and chat are ready.** Select a model to light up **Start**. Press it or double-click a device row to see the blue **Loading…** animation. **Ready** turns green when the server can accept requests. **Browser** turns green while a launcher-opened chat tab is connected and returns to blue when you close the last one.
 
 - **Flash-Next / Strata on multiple GPUs.** Select **Comb.GPU** on a compatible model card and press **Start**. Strata chooses the layer split across the selected NVIDIA GPUs. Each GPU still needs room for its assigned layers.
