@@ -4,21 +4,20 @@
 
 Choose a model, an inference server and a device in one window. QLauncher helps you manage server builds, context settings and benchmarks, and opens the local server in your browser.
 
-**[Download QLauncher 1.56](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/latest)** · [Get a server build](#get-a-llama-server-build) · [Version history](CHANGELOG.md)
+**[Download QLauncher 1.55](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/latest)** · [Get a server build](#get-a-llama-server-build) · [Version history](CHANGELOG.md)
 
 | Platform | Download | Run after extracting the entire folder |
 | --- | --- | --- |
-| Windows x64 | [Windows ZIP](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.56/TurboQuant_QLauncher-Windows-1.56.zip) | `TurboQuant_QLauncher-Windows.exe` |
-| Linux x86-64, Ubuntu 24.04 or compatible (glibc 2.39+) | [Linux tar.gz](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.56/TurboQuant_QLauncher-Linux-1.56.tar.gz) | `./TurboQuant_QLauncher-Linux` |
+| Windows x64 | [Windows ZIP](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.55/TurboQuant_QLauncher-Windows-1.55.zip) | `TurboQuant_QLauncher-Windows.exe` |
+| Linux x86-64, Ubuntu 24.04 or compatible (glibc 2.39+) | [Linux tar.gz](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.55/TurboQuant_QLauncher-Linux-1.55.tar.gz) | `./TurboQuant_QLauncher-Linux` |
 
 The launcher is a native Rust application; it does not require Python. **Models and inference servers are separate downloads.**
 
-## What's new in 1.56
+## What's new in 1.55
 
-- **Flash-Next / Strata on multiple GPUs.** Select **Comb.GPU** on a compatible model card and press **Start**. Strata chooses the layer split across the selected NVIDIA GPUs. Each GPU still needs room for its assigned layers.
-- **Reasoning before launch.** On supported Strata profiles, including IQ3_S, click **Reasoning** to choose **Off**, **Low**, **Medium** or **High**. While the server is running, **Next reasoning** applies to its next start. A chat client can override the profile default for an individual request.
-- **Clearer model cards.** Memory bars show finer steps as the window widens. Resizing reuses the existing cards, and hovering over a main-window button for five seconds shows its hint.
-- **Predictable model selection.** A second Strata profile still starts after you change its reasoning level. Double-clicking a text model while in Vision mode loads that text model on the device you clicked.
+The main window groups engine selection, launch controls and display options. Hover over an engine for five seconds to see what it supports. Wider model cards show free memory on each device. One click selects a model and device, and a double-click starts loading. The moving blue indicator turns green when the server reports **Ready**.
+
+**Setup** opens in a separate, resizable window. It includes a recursive server-build finder and searchable **Help** with suggestions for the selected model. **Browser** opens the running server's interface or QLauncher's local quick chat when the server has no web page.
 
 ## Quick start
 
@@ -28,7 +27,7 @@ The launcher is a native Rust application; it does not require Python. **Models 
 4. Open **Setup**. Add your GGUF folder under **Models**, then choose your server under **Runtime**. **Find server builds…** searches a chosen parent folder and registers the builds it finds. Click **Save settings**.
 5. Click the device row on a model card to see current free memory. Double-click that row or press **Start**. When **Ready** turns green, click **Browser** to try the model.
 
-**Why are there two Windows EXEs?** Open `TurboQuant_QLauncher-Windows.exe`. It checks the extracted files and the Visual C++ runtime, then starts `TurboQuant_QLauncher-Windows-core.exe`, which runs the interface. Keep both EXEs and the bundled libraries together. If the runtime is missing, the starter offers to open Microsoft's official download. Install the x64 runtime and reopen QLauncher. [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist/)
+Windows may ask to open Microsoft's official [Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist/) download. Run the installer if the runtime is missing, then reopen QLauncher.
 
 ## Get a llama-server build
 
@@ -51,7 +50,7 @@ Choose **llama.cpp** for upstream builds or **TurboQuant** for compatible forks.
 ## Features
 
 - Choose **llama.cpp**, **TurboQuant**, **Flash-Next / Strata**, or **Xolotl** for compatible models and profiles.
-- **Comb.GPU** can distribute one model across compatible NVIDIA GPUs with a supporting llama.cpp server or Flash-Next / Strata profile. Strata can also use system RAM for model experts. The memory available on each device matters.
+- **Comb.GPU:** distribute one model across compatible NVIDIA GPUs with a supporting llama.cpp server. For a full-GPU run, the assigned model layers and cache must fit the available memory on each selected device.
 - Editable context, supported KV-cache choices, model switching, server status, optional Autoload and benchmarking with compatible tools.
 - **DFlash2 for Ripple:** optional Q4 draft and one draft token. The Linux package includes a memory-estimation helper for the CUDA build of [llama.cpp b12503](https://github.com/ggml-org/llama.cpp/releases/tag/b12503); obtain the [Q4 draft GGUF](https://huggingface.co/ashbash/Ripple-65B-Preview-DFlash2-GGUF) separately and configure it under **Setup → Runtime**. A matching helper for Windows must be supplied separately and has not yet been tested there.
 - Text and Vision controls for separately configured compatible models. **More** offers model searches; **Credits / Licenses** shows acknowledgements and notices.

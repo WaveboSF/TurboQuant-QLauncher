@@ -1,13 +1,5 @@
 # Changelog
 
-## 1.56
-
-- Flash-Next / Strata now offers **Comb.GPU** for compatible profiles on multiple NVIDIA GPUs. Select the group on the model card to let Strata choose the layer split at startup.
-- Supported Strata profiles expose **Off**, **Low**, **Medium** and **High** reasoning levels before launch. **Auto** indicates the profile has no explicit level. With a running server, **Next reasoning** saves the level for the next launch. Chat clients can supply their own level per request.
-- Fixed a profile-selection error that could prevent a second Strata profile from starting after an edit to its reasoning level.
-- Double-clicking a text model from the Vision view starts the clicked text model on the selected device. The explicit Vision start still loads the configured Vision model.
-- Memory bars expand with the model cards and use eight fill steps per cell. The launcher reuses cards and button artwork while resizing. Five-second hover hints now cover the main-window buttons.
-
 ## 1.55
 
 - The redesigned main window groups engine selection, launch controls and display options. Model cards have more space, and the colors distinguish selected, available and unavailable controls. An engine hint appears after a five-second hover.
