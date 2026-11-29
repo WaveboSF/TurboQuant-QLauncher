@@ -9,3 +9,9 @@ key.json
 key_Linux.json
 *.lock
 TurboQuant_Benchmark_results*.md
+
+# Native installer packages and per-instance runtime state
+*.msi
+*.deb
+*.lock.claim
+QLauncher_ReviewPrompt*.md

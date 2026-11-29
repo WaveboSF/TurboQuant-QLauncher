@@ -4,30 +4,35 @@
 
 Choose a model, an inference server and a device in one window. QLauncher helps you manage server builds, context settings and benchmarks, and opens the local server in your browser.
 
-**[Download QLauncher 1.55](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/latest)** · [Get a server build](#get-a-llama-server-build) · [Version history](CHANGELOG.md)
+**[Download QLauncher 1.56](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/latest)** · [Get a server build](#get-a-llama-server-build) · [Version history](CHANGELOG.md)
 
-| Platform | Download | Run after extracting the entire folder |
+| Platform | Download | Installation |
 | --- | --- | --- |
-| Windows x64 | [Windows ZIP](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.55/TurboQuant_QLauncher-Windows-1.55.zip) | `TurboQuant_QLauncher-Windows.exe` |
-| Linux x86-64, Ubuntu 24.04 or compatible (glibc 2.39+) | [Linux tar.gz](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.55/TurboQuant_QLauncher-Linux-1.55.tar.gz) | `./TurboQuant_QLauncher-Linux` |
+| Windows x64 | [Windows installer (.msi)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.56/TurboQuant_QLauncher-Windows-1.56-Setup-r7-x64.msi) | Open the MSI, choose the program folder, and select **Install** or **Update**. |
+| Linux x86-64 (Ubuntu 24.04 or a compatible DEB distribution, glibc 2.39+) | [Linux package (.deb)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.56/TurboQuant_QLauncher-Linux-1.56-amd64.deb) | Open the DEB in your package manager and select **Install**. |
 
-The launcher is a native Rust application; it does not require Python. **Models and inference servers are separate downloads.**
+The native launcher manages separately installed models and inference servers.
 
-## What's new in 1.55
+## What's new in 1.56
 
-The main window groups engine selection, launch controls and display options. Hover over an engine for five seconds to see what it supports. Wider model cards show free memory on each device. One click selects a model and device, and a double-click starts loading. The moving blue indicator turns green when the server reports **Ready**.
+- **See when the model and chat are ready.** Select a model to light up **Start**. Press it or double-click a device row to see the blue **Loading…** animation. **Ready** turns green when the server can accept requests. **Browser** turns green while a launcher-opened chat tab is connected and returns to blue when you close the last one.
 
-**Setup** opens in a separate, resizable window. It includes a recursive server-build finder and searchable **Help** with suggestions for the selected model. **Browser** opens the running server's interface or QLauncher's local quick chat when the server has no web page.
+- **Flash-Next / Strata on multiple GPUs.** Select **Comb.GPU** on a compatible model card and press **Start**. Strata chooses the layer split across the selected NVIDIA GPUs. Each GPU still needs room for its assigned layers.
+- **Reasoning before launch.** On supported Strata profiles, including IQ3_S, click **Reasoning** to choose **Off**, **Low**, **Medium** or **High**. While the server is running, **Next reasoning** applies to its next start. A chat client can override the profile default for an individual request.
+- **Clearer model cards.** Memory bars show finer steps as the window widens. Resizing reuses the existing cards, and hovering over a main-window button for five seconds shows its hint.
+- **Predictable model selection.** A second Strata profile still starts after you change its reasoning level. Double-clicking a text model while in Vision mode loads that text model on the device you clicked.
 
 ## Quick start
 
-1. Download your platform's archive from [Releases](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/latest) and extract the **entire folder**.
-2. Get a compatible [llama-server build](#get-a-llama-server-build) and a GGUF model, for example from [Hugging Face](https://huggingface.co/models?search=GGUF).
-3. On Windows, double-click `TurboQuant_QLauncher-Windows.exe`. On Linux, open `TurboQuant_QLauncher-Linux` or run `./TurboQuant_QLauncher-Linux` in a terminal from the extracted folder.
-4. Open **Setup**. Add your GGUF folder under **Models**, then choose your server under **Runtime**. **Find server builds…** searches a chosen parent folder and registers the builds it finds. Click **Save settings**.
-5. Click the device row on a model card to see current free memory. Double-click that row or press **Start**. When **Ready** turns green, click **Browser** to try the model.
+1. Install the package for your operating system from the table above. On Linux you can also run `sudo apt install ./TurboQuant_QLauncher-Linux-1.56-amd64.deb` from the download directory.
+2. Open **TurboQuant QLauncher** from the Windows desktop or Start menu, or from the Linux application menu. The Linux launcher adds a desktop shortcut on first launch when a desktop folder is available.
+3. Get a compatible inference engine and model. For llama.cpp you need a server build and a GGUF model. [Server builds](#get-a-llama-server-build) · [GGUF models](https://huggingface.co/models?search=GGUF)
+4. Open **Setup**. Add your model folder under **Models**, choose the server or profile under **Runtime**, and select **Save settings**.
+5. Click a device row to inspect its free memory. Press **Start** or double-click that row to load the model. When **Ready** turns green, select **Browser** to open the chat.
 
-Windows may ask to open Microsoft's official [Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist/) download. Run the installer if the runtime is missing, then reopen QLauncher.
+The Windows installer shows progress while it installs the program and shortcuts. If Setup requests the Visual C++ runtime, install the x64 Redistributable and run the MSI again. [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist/)
+
+**Windows settings.** The desktop and Start menu shortcuts use `%LOCALAPPDATA%\Programs\TurboQuant QLauncher\TurboQuant_QLauncher.json`. Moving the program in an update keeps this profile. A settings file in another destination folder is preserved. To use that folder as a separate profile, start the executable with `--instance-dir "D:\My QLauncher Profile"`.
 
 ## Get a llama-server build
 
@@ -50,14 +55,14 @@ Choose **llama.cpp** for upstream builds or **TurboQuant** for compatible forks.
 ## Features
 
 - Choose **llama.cpp**, **TurboQuant**, **Flash-Next / Strata**, or **Xolotl** for compatible models and profiles.
-- **Comb.GPU:** distribute one model across compatible NVIDIA GPUs with a supporting llama.cpp server. For a full-GPU run, the assigned model layers and cache must fit the available memory on each selected device.
+- **Comb.GPU** can distribute one model across compatible NVIDIA GPUs with a supporting llama.cpp server or Flash-Next / Strata profile. Strata can also use system RAM for model experts. The memory available on each device matters.
 - Editable context, supported KV-cache choices, model switching, server status, optional Autoload and benchmarking with compatible tools.
 - **DFlash2 for Ripple:** optional Q4 draft and one draft token. The Linux package includes a memory-estimation helper for the CUDA build of [llama.cpp b12503](https://github.com/ggml-org/llama.cpp/releases/tag/b12503); obtain the [Q4 draft GGUF](https://huggingface.co/ashbash/Ripple-65B-Preview-DFlash2-GGUF) separately and configure it under **Setup → Runtime**. A matching helper for Windows must be supplied separately and has not yet been tested there.
 - Text and Vision controls for separately configured compatible models. **More** offers model searches; **Credits / Licenses** shows acknowledgements and notices.
 
 For Strata, follow the [Strata installation instructions](https://github.com/Niko1221/Strata) and configure its executable and the compatible model profile under **Setup → Runtime**. Strata and its models have their own requirements and licenses.
 
-For Inkling with [Xolotl](https://github.com/Indras-Mirror/Xolotl), install Xolotl separately and configure its executable, source folder, and a compatible profile under **Setup → Runtime**. See `docs/XOLOTL.md` in the downloaded package. This integration was tested on Linux; Windows support has not yet been verified.
+For Inkling with [Xolotl](https://github.com/Indras-Mirror/Xolotl), install Xolotl separately and configure its executable, source folder, and a compatible profile under **Setup → Runtime**. See `docs/XOLOTL.md` in the installed application files. This integration was tested on Linux; Windows support has not yet been verified.
 
 ## Credits and licenses
 
