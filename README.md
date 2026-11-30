@@ -1,6 +1,6 @@
 # TurboQuant QLauncher
 
-**A desktop launcher for local LLMs with llama.cpp / TurboQuant, Flash-Next / Strata and Xolotl.**
+**TurboQuant QLauncher is a native desktop app written in Rust.** It runs local LLMs on Linux and Windows with llama.cpp / TurboQuant, Flash-Next / Strata and Xolotl.
 
 Choose a model, an inference server and a device in one window. QLauncher helps you manage server builds, context settings and benchmarks, and opens the local server in your browser.
 
