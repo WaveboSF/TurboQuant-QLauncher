@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.60
+
+- Added **Switch and start**, **Update path and start** and **Open Runtime Setup** to the model compatibility notice. The action depends on the installed engines and the selected model.
+- Strata and Xolotl can repair supported profiles after a model folder moves. QLauncher checks the selected model, its required files and the profile before applying a confirmed change. Ambiguous matches lead to Runtime Setup. The profile keeps its context size, engine and tokenizer. DeepSeek packs tied to their source folder are outside this repair.
+- Added recognition of the `glm5-next` and `minimax-m3` architecture identifiers when checking backend compatibility.
+- Added local-only and LAN access in **Setup → Connection**. The English labels show the listen address. At **Ready**, **Copy API URL** uses the selected client-facing address and the running text port. If the chosen LAN address is unavailable, QLauncher asks for another.
+- Adjusted the offline handbook, suggestions and review-prompt editor to match the surrounding Setup text at each zoom level.
+
 ## 1.56
 
 - **Installer refresh (Linux 1.56-6, Windows r8).** The **Port** button shows the port in use. QLauncher checks the proposed port before asking to restart the same text model on the same device. A busy port or a cancelled change leaves the model running. A separate Vision server keeps serving during the switch.

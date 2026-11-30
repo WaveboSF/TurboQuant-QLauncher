@@ -4,28 +4,25 @@
 
 Choose a model, an inference server and a device in one window. QLauncher helps you manage server builds, context settings and benchmarks, and opens the local server in your browser.
 
-**[Download QLauncher 1.56](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/latest)** · [Get a server build](#get-a-llama-server-build) · [Version history](CHANGELOG.md)
+**[Download QLauncher 1.60](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/latest)** · [Get a server build](#get-a-llama-server-build) · [Version history](CHANGELOG.md)
 
 | Platform | Download | Installation |
 | --- | --- | --- |
-| Windows x64 | [Windows installer (.msi)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.56/TurboQuant_QLauncher-Windows-1.56-Setup-r8-x64.msi) | Open the MSI, choose the program folder, and select **Install** or **Update**. |
-| Linux x86-64 (Ubuntu 24.04 or a compatible DEB distribution, glibc 2.39+) | [Linux package (.deb)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.56/TurboQuant_QLauncher-Linux-1.56-amd64.deb) | Open the DEB in your package manager and select **Install**. |
+| Windows x64 | [Windows installer (.msi)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.60/TurboQuant_QLauncher-Windows-1.60-Setup-r8-x64.msi) | Open the MSI, choose the program folder, and select **Install** or **Update**. |
+| Linux x86-64 (Ubuntu 24.04 or a compatible DEB distribution, glibc 2.39+) | [Linux package (.deb)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.60/TurboQuant_QLauncher-Linux-1.60-amd64.deb) | Open the DEB in your package manager and select **Install**. |
 
 The native launcher manages separately installed models and inference servers.
 
-## What's new in 1.56
+## What's new in 1.60
 
-- **Change the text API port while a model is running.** Select **Port**, enter the new port and confirm the restart. If the port is busy or you cancel, the model keeps serving on its current port. At **Ready**, select **Copy API URL** and paste the new base URL into your chat client.
-- **See when the model and chat are ready.** Select a model to light up **Start**. Press it or double-click a device row to see the blue **Loading…** animation. **Ready** turns green when the server can accept requests. **Browser** turns green while a launcher-opened chat tab is connected and returns to blue when you close the last one.
-
-- **Flash-Next / Strata on multiple GPUs.** Select **Comb.GPU** on a compatible model card and press **Start**. Strata chooses the layer split across the selected NVIDIA GPUs. Each GPU still needs room for its assigned layers.
-- **Reasoning before launch.** On supported Strata profiles, including IQ3_S, click **Reasoning** to choose **Off**, **Low**, **Medium** or **High**. While the server is running, **Next reasoning** applies to its next start. A chat client can override the profile default for an individual request.
-- **Clearer model cards.** Memory bars show finer steps as the window widens. Resizing reuses the existing cards, and hovering over a main-window button for five seconds shows its hint.
-- **Predictable model selection.** A second Strata profile still starts after you change its reasoning level. Double-clicking a text model while in Vision mode loads that text model on the device you clicked.
+- **Start a model with a compatible engine.** If the current backend cannot load the selected model, QLauncher offers **Switch and start** when a compatible engine is configured. **Open Runtime Setup** takes you to the missing configuration when there is no suitable route.
+- **Reconnect a moved model.** For a supported Strata or Xolotl profile, **Update path and start** shows the replacement path for your approval. QLauncher checks the model and its required companion files before updating the profile.
+- **Use the model from another computer.** Under **Setup → Connection**, choose **This computer only** or **Share on local network**. Once the server is **Ready**, **Copy API URL** copies the client address with the active port and `/v1`. On a computer with several network adapters, you can choose which address to share.
+- **Read Help at the same size as Setup.** The handbook, suggested settings and prompt editor follow the Setup font size and zoom.
 
 ## Quick start
 
-1. Install the package for your operating system from the table above. On Linux you can also run `sudo apt install ./TurboQuant_QLauncher-Linux-1.56-amd64.deb` from the download directory.
+1. Install the package for your operating system from the table above. On Linux you can also run `sudo apt install ./TurboQuant_QLauncher-Linux-1.60-amd64.deb` from the download directory.
 2. Open **TurboQuant QLauncher** from the Windows desktop or Start menu, or from the Linux application menu. The Linux launcher adds a desktop shortcut on first launch when a desktop folder is available.
 3. Get a compatible inference engine and model. For llama.cpp you need a server build and a GGUF model. [Server builds](#get-a-llama-server-build) · [GGUF models](https://huggingface.co/models?search=GGUF)
 4. Open **Setup**. Add your model folder under **Models**, choose the server or profile under **Runtime**, and select **Save settings**.
