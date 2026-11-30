@@ -8,12 +8,16 @@ QLauncher works with llama.cpp / TurboQuant, Flash-Next / Strata and Xolotl. Cho
 
 | Platform | Download | Installation |
 | --- | --- | --- |
-| Windows x64 | [Windows installer (.msi)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.60/TurboQuant_QLauncher-Windows-1.60-Setup-r8-x64.msi) | Open the MSI, choose the program folder, and select **Install** or **Update**. |
-| Linux x86-64 (Ubuntu 24.04 or a compatible DEB distribution, glibc 2.39+) | [Linux package (.deb)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.60/TurboQuant_QLauncher-Linux-1.60-amd64.deb) | Open the DEB in your package manager and select **Install**. |
+| Windows x64 | [Windows installer (.msi)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.60/TurboQuant_QLauncher-Windows-1.60-Setup-r9-x64.msi) | Open the MSI, choose the program folder, and select **Install** or **Update**. |
+| Linux x86-64 (Ubuntu 24.04 or a compatible DEB distribution, glibc 2.39+) | [Linux package (.deb)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.60/TurboQuant_QLauncher-Linux-1.60-r7-amd64.deb) | Open the DEB in your package manager and select **Install**. |
 
 The native launcher manages separately installed models and inference servers.
 
 ## What's new in 1.60
+
+- **See the thinking budget while a request runs.** The status row shows **Think max** alongside Temp, Top-p and Top-k. On Strata, a reported per-request token limit takes priority. Auto lets the runtime choose. A change to **Next reasoning** applies to the next launch.
+- **See which sampling defaults apply.** The offline catalog follows the selected reasoning mode. Hover over the row to see model and family guidance. GLM-4.5-Air-Derestricted and Ripple show **Runtime defaults** with an explanation. The row adapts to the available width.
+- **Set generation defaults per model.** Setup offers maximum output tokens and sampling temperature for Strata and QLauncher quick chat. Clients can supply their own request values. You can also select **Auto** again after choosing a Strata reasoning level.
 
 - **Start a model with a compatible engine.** If the current backend cannot load the selected model, QLauncher offers **Switch and start** when a compatible engine is configured. **Open Runtime Setup** takes you to the missing configuration when there is no suitable route.
 - **Reconnect a moved model.** For a supported Strata or Xolotl profile, **Update path and start** shows the replacement path for your approval. QLauncher checks the model and its required companion files before updating the profile.
@@ -22,7 +26,7 @@ The native launcher manages separately installed models and inference servers.
 
 ## Quick start
 
-1. Install the package for your operating system from the table above. On Linux you can also run `sudo apt install ./TurboQuant_QLauncher-Linux-1.60-amd64.deb` from the download directory.
+1. Install the package for your operating system from the table above. On Linux you can also run `sudo apt install ./TurboQuant_QLauncher-Linux-1.60-r7-amd64.deb` from the download directory.
 2. Open **TurboQuant QLauncher** from the Windows desktop or Start menu, or from the Linux application menu. The Linux launcher adds a desktop shortcut on first launch when a desktop folder is available.
 3. Get a compatible inference engine and model. For llama.cpp you need a server build and a GGUF model. [Server builds](#get-a-llama-server-build) · [GGUF models](https://huggingface.co/models?search=GGUF)
 4. Open **Setup**. Add your model folder under **Models**, choose the server or profile under **Runtime**, and select **Save settings**.
