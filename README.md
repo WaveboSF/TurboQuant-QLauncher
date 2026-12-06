@@ -10,7 +10,7 @@ QLauncher works with llama.cpp / TurboQuant, Flash-Next / Strata and Xolotl. Cho
 | --- | --- | --- |
 | Windows x64 | [Windows installer (.msi)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.70/TurboQuant_QLauncher-Windows-1.70-Setup-r11-x64.msi) | Open the MSI, choose the program folder, and select **Install** or **Update**. |
 | Linux x86-64 (Ubuntu 24.04 or a compatible DEB distribution, glibc 2.39+) | [Linux package (.deb)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.70/TurboQuant_QLauncher-Linux-1.70-r9-amd64.deb) | Open the DEB in your package manager and select **Install**. |
-| macOS Apple Silicon | [Mac setup (.zip)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.70/TurboQuant_QLauncher-macOS-1.70-AppleSilicon-Setup.zip) · [Mac app (.zip)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.70/TurboQuant_QLauncher-macOS-1.70-AppleSilicon.zip) | Unzip and open Setup, or move the app to Applications. Both are ad-hoc signed and are not notarized. |
+| macOS Apple Silicon (macOS 27.0+) | [Mac setup (.zip)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.70/TurboQuant_QLauncher-macOS-1.70-AppleSilicon-Setup.zip) · [Mac app (.zip)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.70/TurboQuant_QLauncher-macOS-1.70-AppleSilicon.zip) | Unzip and open Setup, or move the app to Applications. Both are ad-hoc signed and are not notarized. |
 
 Linux also offers an optional [per-user setup](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.70/TurboQuant_QLauncher-Linux-1.70-User-Setup-x86_64.run), independent of the DEB package. Both use the same per-user settings.
 
