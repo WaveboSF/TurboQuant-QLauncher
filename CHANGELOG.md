@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.70
+
+- Added **More → First steps** with an offline backend checklist and a copyable assistant prompt. The guide explains platform support, model formats, Strata Control and Metal engines, required profiles, local privacy and end-to-end testing.
+- Show verified version information for the selected engine in the main window; ambiguous metadata is left unverified.
+- Added persistent font zoom controls and keyboard shortcuts across launcher windows.
+- Advanced the Windows and Linux installer revisions so the final release can update earlier v1.70 test installations while preserving existing settings.
+
 ## 1.68
 
 - Added a server setup guide and reusable prompt for selecting, building and verifying a compatible inference server.
