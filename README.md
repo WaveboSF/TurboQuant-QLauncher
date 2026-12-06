@@ -8,13 +8,18 @@ QLauncher works with llama.cpp / TurboQuant, Flash-Next / Strata and Xolotl. Cho
 
 | Platform | Download | Installation |
 | --- | --- | --- |
-| Windows x64 | [Windows installer (.msi)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.70/TurboQuant_QLauncher-Windows-1.70-Setup-r10-x64.msi) | Open the MSI, choose the program folder, and select **Install** or **Update**. |
-| Linux x86-64 (Ubuntu 24.04 or a compatible DEB distribution, glibc 2.39+) | [Linux package (.deb)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.70/TurboQuant_QLauncher-Linux-1.70-r8-amd64.deb) | Open the DEB in your package manager and select **Install**. |
-| macOS Apple Silicon | [Mac app (.zip)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.70/TurboQuant_QLauncher-macOS-1.70-AppleSilicon.zip) | Unzip and move the app to Applications. The app is ad-hoc signed and is not notarized. |
+| Windows x64 | [Windows installer (.msi)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.70/TurboQuant_QLauncher-Windows-1.70-Setup-r11-x64.msi) | Open the MSI, choose the program folder, and select **Install** or **Update**. |
+| Linux x86-64 (Ubuntu 24.04 or a compatible DEB distribution, glibc 2.39+) | [Linux package (.deb)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.70/TurboQuant_QLauncher-Linux-1.70-r9-amd64.deb) | Open the DEB in your package manager and select **Install**. |
+| macOS Apple Silicon | [Mac setup (.zip)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.70/TurboQuant_QLauncher-macOS-1.70-AppleSilicon-Setup.zip) · [Mac app (.zip)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.70/TurboQuant_QLauncher-macOS-1.70-AppleSilicon.zip) | Unzip and open Setup, or move the app to Applications. Both are ad-hoc signed and are not notarized. |
+
+Linux also offers an optional [per-user setup](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.70/TurboQuant_QLauncher-Linux-1.70-User-Setup-x86_64.run), independent of the DEB package. Both use the same per-user settings.
 
 The native launcher manages separately installed models and inference servers.
 
 ## What's new in 1.70
+
+- **Mac memory feedback.** Braille bars use the Mac’s physical unified memory as their scale. Before launch they show an estimate; for an identified running engine they show its resident memory, which is not an exact GPU-only measurement.
+- **Convenient setup.** Installers preserve settings on Linux, Windows and macOS. The optional Linux user setup and the Mac setup offer user-level installation alongside existing copies.
 
 - **First steps in the launcher.** Open **More → First steps** for an offline setup guide and a copyable prompt for your preferred AI assistant. The guide distinguishes engine support from what this QLauncher version can actually launch, including the separate Strata Control, engine and profile components on Apple Silicon.
 - **Engine versions at a glance.** The selected engine's detected version is shown in the main window when it can be verified; unknown or ambiguous metadata is not presented as a confirmed build.
@@ -41,7 +46,9 @@ The native launcher manages separately installed models and inference servers.
 
 ## Quick start
 
-1. Install the package for your operating system from the table above. On Linux you can also run `sudo apt install ./TurboQuant_QLauncher-Linux-1.70-r8-amd64.deb` from the download directory.
+**Need help setting up a server?** In QLauncher, open **More → First steps** and copy the included prompt into your preferred AI assistant. Setting up compatible server builds, accelerators, models and profiles can be complex; the prompt helps the assistant guide you through your platform and verify the result. Review commands before running them, and do not share passwords, API keys or identifying local paths. The same guide and prompt are available in [Server setup and prompt](docs/SERVER_SETUP.md).
+
+1. Install the package for your operating system from the table above. On Linux you can also run `sudo apt install ./TurboQuant_QLauncher-Linux-1.70-r9-amd64.deb` from the download directory.
 2. Open **TurboQuant QLauncher** from the Windows desktop or Start menu, from the Linux application menu, or from Applications on macOS. The Linux launcher adds a desktop shortcut on first launch when a desktop folder is available.
 3. Get a compatible inference engine and model. For llama.cpp you need a server build and a GGUF model. [Server builds](#get-a-llama-server-build) · [GGUF models](https://huggingface.co/models?search=GGUF)
 4. Open **Setup**. Add your model folder under **Models**, choose the server or profile under **Runtime**, and select **Save settings**.

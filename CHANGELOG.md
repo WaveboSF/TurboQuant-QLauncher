@@ -2,6 +2,9 @@
 
 ## 1.70
 
+- Corrected Apple Silicon Braille bars to scale against physical unified memory and to distinguish estimated model memory from a running engine’s resident memory. Resident memory is not exact GPU-only usage.
+- Added a native macOS setup and an optional Linux per-user setup; existing settings are preserved. Updated the Windows MSI and Linux DEB installer revisions.
+
 - Added **More → First steps** with an offline backend checklist and a copyable assistant prompt. The guide explains platform support, model formats, Strata Control and Metal engines, required profiles, local privacy and end-to-end testing.
 - Show verified version information for the selected engine in the main window; ambiguous metadata is left unverified.
 - Added persistent font zoom controls and keyboard shortcuts across launcher windows.
