@@ -1,19 +1,27 @@
 # TurboQuant QLauncher
 
-The first versions of TurboQuant QLauncher were written in Python. I switched to **native Rust binaries** to make releases easier for me to package and the launcher easier for you to install. On Linux and Windows, you can install QLauncher without setting up Python.
+The first versions of TurboQuant QLauncher were written in Python. I switched to **native Rust binaries** to make releases easier for me to package and the launcher easier for you to install. On Linux, Windows and Apple Silicon macOS, you can use QLauncher without setting up Python.
 
 QLauncher works with llama.cpp / TurboQuant, Flash-Next / Strata and Xolotl. Choose a model, an inference server and a device in one window. QLauncher helps you manage server builds, context settings and benchmarks, and opens the local server in your browser.
 
-**[Download QLauncher 1.60](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/latest)** · [Get a server build](#get-a-llama-server-build) · [Version history](CHANGELOG.md)
+**[Download QLauncher 1.68](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/latest)** · [Server setup and prompt](docs/SERVER_SETUP.md) · [Version history](CHANGELOG.md)
 
 | Platform | Download | Installation |
 | --- | --- | --- |
-| Windows x64 | [Windows installer (.msi)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.60/TurboQuant_QLauncher-Windows-1.60-Setup-r9-x64.msi) | Open the MSI, choose the program folder, and select **Install** or **Update**. |
-| Linux x86-64 (Ubuntu 24.04 or a compatible DEB distribution, glibc 2.39+) | [Linux package (.deb)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.60/TurboQuant_QLauncher-Linux-1.60-r7-amd64.deb) | Open the DEB in your package manager and select **Install**. |
+| Windows x64 | [Windows installer (.msi)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.68/TurboQuant_QLauncher-Windows-1.68-Setup-r9-x64.msi) | Open the MSI, choose the program folder, and select **Install** or **Update**. |
+| Linux x86-64 (Ubuntu 24.04 or a compatible DEB distribution, glibc 2.39+) | [Linux package (.deb)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.68/TurboQuant_QLauncher-Linux-1.68-r7-amd64.deb) | Open the DEB in your package manager and select **Install**. |
+| macOS Apple Silicon | [Mac app (.zip)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.68/TurboQuant_QLauncher-macOS-1.68-AppleSilicon.zip) | Unzip and move the app to Applications. The app is ad-hoc signed and is not notarized. |
 
 The native launcher manages separately installed models and inference servers.
 
-## What's new in 1.60
+## What's new in 1.68
+
+- **Apple Silicon support.** Use compatible llama.cpp Metal builds, Strata Metal profiles and the local oMLX model pool. The Mac app opens its quick chat in a separate native window.
+- **Ling-3.2-Air SQ-96.** Select the main `.strata` model through a configured Ling profile. Ling runs on one GPU per request with the current engine.
+- **Clearer memory bars.** Available-memory bars and unavailable device routes are easier to distinguish. Qwen4 GGUF models are offered with compatible llama.cpp builds, while MTP sidecars are kept out of the model list.
+- **Separate browser windows.** QLauncher opens the local chat in a dedicated window on supported desktop browsers.
+
+## Highlights from 1.60
 
 - **See the thinking budget while a request runs.** The status row shows **Think max** alongside Temp, Top-p and Top-k. On Strata, a reported per-request token limit takes priority. Auto lets the runtime choose. A change to **Next reasoning** applies to the next launch.
 - **See which sampling defaults apply.** The offline catalog follows the selected reasoning mode. Hover over the row to see model and family guidance. GLM-4.5-Air-Derestricted and Ripple show **Runtime defaults** with an explanation. The row adapts to the available width.
@@ -26,8 +34,8 @@ The native launcher manages separately installed models and inference servers.
 
 ## Quick start
 
-1. Install the package for your operating system from the table above. On Linux you can also run `sudo apt install ./TurboQuant_QLauncher-Linux-1.60-r7-amd64.deb` from the download directory.
-2. Open **TurboQuant QLauncher** from the Windows desktop or Start menu, or from the Linux application menu. The Linux launcher adds a desktop shortcut on first launch when a desktop folder is available.
+1. Install the package for your operating system from the table above. On Linux you can also run `sudo apt install ./TurboQuant_QLauncher-Linux-1.68-r7-amd64.deb` from the download directory.
+2. Open **TurboQuant QLauncher** from the Windows desktop or Start menu, from the Linux application menu, or from Applications on macOS. The Linux launcher adds a desktop shortcut on first launch when a desktop folder is available.
 3. Get a compatible inference engine and model. For llama.cpp you need a server build and a GGUF model. [Server builds](#get-a-llama-server-build) · [GGUF models](https://huggingface.co/models?search=GGUF)
 4. Open **Setup**. Add your model folder under **Models**, choose the server or profile under **Runtime**, and select **Save settings**.
 5. Click a device row to inspect its free memory. Press **Start** or double-click that row to load the model. When **Ready** turns green, select **Browser** to open the chat.
@@ -37,6 +45,8 @@ The Windows installer shows progress while it installs the program and shortcuts
 **Windows settings.** The desktop and Start menu shortcuts use `%LOCALAPPDATA%\Programs\TurboQuant QLauncher\TurboQuant_QLauncher.json`. Moving the program in an update keeps this profile. A settings file in another destination folder is preserved. To use that folder as a separate profile, start the executable with `--instance-dir "D:\My QLauncher Profile"`.
 
 ## Get a llama-server build
+
+For a machine-specific setup checklist and reusable assistant prompt, see [Server setup and prompt](docs/SERVER_SETUP.md).
 
 1. Open the official [llama.cpp releases](https://github.com/ggml-org/llama.cpp/releases). Choose a release with **Assets** for your operating system and hardware. Build releases are usually named `b…`; if a release has no binaries, choose another one with matching assets.
 2. For NVIDIA GPUs, look for a **CUDA** archive for Linux or Windows and a CUDA version supported by your driver. CPU, Vulkan and other variants are listed when the project provides them. Follow that release's instructions for any separately offered matching `cudart` libraries.
@@ -76,7 +86,7 @@ DFlash2 builds on the original [DFlash research and project](https://github.com/
 
 We also thank [seanrasch](https://github.com/seanrasch), [AmesianX](https://github.com/AmesianX), [primoco](https://github.com/primoco), and the [Rust](https://www.rust-lang.org/), [Tcl/Tk](https://www.tcl-lang.org/), [FreeType](https://freetype.org/) and [Ubuntu Font Family](https://design.ubuntu.com/font/) contributors. Development and documentation were assisted by [Claude](https://www.anthropic.com/claude) and [OpenAI Codex](https://openai.com/codex/).
 
-QLauncher is an independent community project under the [MIT License](LICENSE). Both release packages include the full third-party notices and licenses; external servers and models carry their own terms.
+QLauncher is an independent community project under the [MIT License](LICENSE). Release packages include the full third-party notices and licenses; external servers and models carry their own terms.
 
 ## Older Python version
 

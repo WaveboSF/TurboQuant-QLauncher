@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.68
+
+- Added a server setup guide and reusable prompt for selecting, building and verifying a compatible inference server.
+- Added a native Apple Silicon app with Metal device detection, separately configured llama.cpp and Strata support, and a local oMLX model pool.
+- Added separate native WebKit quick-chat windows on macOS. The Browser action opens the selected oMLX model when available.
+- Added Ling-3.2-Air SQ-96 `.strata` discovery and a configured Ling profile. The current Ling engine uses one GPU per request.
+- Corrected available-memory bars for idle runtime-managed models and hid bars for unavailable routes.
+- Added Qwen4 GGUF selection for compatible llama.cpp builds and excluded MTP sidecars from the model list.
+- Open local chat in a separate window with supported default desktop browsers. macOS packages are ad-hoc signed and not notarized.
+
 ## 1.60
 
 - **See the thinking budget while a request runs.** The status row shows **Think max** alongside Temp, Top-p and Top-k. On Strata, a reported per-request token limit takes priority. Auto lets the runtime choose. A change to **Next reasoning** applies to the next launch.
