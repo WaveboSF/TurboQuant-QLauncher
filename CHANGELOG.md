@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.82
+
+- Ctx sets the context of oMLX models (oMLX's per-model `max_context_window`, set through its admin API before loading). oMLX has its own Ctx value; Auto leaves oMLX's setting untouched; a model oMLX already has loaded is not changed.
+- The Server Log names the previous and the new value and that oMLX keeps it after QLauncher stops, also for its other clients. Above the model's native context the value is written only where oMLX applies YaRN (Qwen3.5, Qwen4) or the model declares its own YaRN.
+- QLauncher notes now also appear in the Server Log of runtimes whose log comes from their own log file (oMLX, Osaurus).
+- Installer revisions: Linux DEB 1.82-1, Windows MSI 1.82.0.
+
 ## 1.81
 
 - Ctx can be changed in the Runtimes view for tqLLM, SGLang and vLLM and is saved, even when Strata was the last engine; before, it had to be changed under llama.cpp.
