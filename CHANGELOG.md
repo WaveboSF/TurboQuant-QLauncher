@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.79
+
+- Added a **Runtimes ▾** menu below TurboQuant for oMLX and Osaurus (Apple Silicon), tqLLM, SGLang and vLLM (Linux and Windows). Entries that do not apply to the current computer are greyed out. Runtime models appear as cards with Start, Browser and Stop and use the selected GPU.
+- Stop unloads the model and ends a runtime server QLauncher started; a server that was already running is only unloaded.
+- Tested live: oMLX on Apple Silicon and tqLLM on Linux. SGLang, vLLM and Osaurus have not yet been tested with a live server.
+- Runtime server output appears in the Server Log with API keys and passwords masked.
+- A line below the model heading names model folders the selected engine cannot load and the reason. **More → Other installed models** was removed.
+- macOS: own menu bar instead of the toolkit's default, no briefly visible empty window at start, and actions respond immediately after a menu has been used.
+- The main window can shrink to 640×420 with a compact layout.
+- Advanced the installer revisions: Linux DEB 1.79-1, Windows MSI 1.79.0.
+
 ## 1.70
 
 - Corrected Apple Silicon Braille bars to scale against physical unified memory and to distinguish estimated model memory from a running engine’s resident memory. Resident memory is not exact GPU-only usage.
