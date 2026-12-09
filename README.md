@@ -4,33 +4,32 @@ The first versions of TurboQuant QLauncher were written in Python. I switched to
 
 QLauncher works with llama.cpp / TurboQuant, Flash-Next / Strata and Xolotl. Choose a model, an inference server and a device in one window. QLauncher helps you manage server builds, context settings and benchmarks, and opens the local server in your browser.
 
-**[Download QLauncher 1.79](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/latest)** · [Server setup and prompt](docs/SERVER_SETUP.md) · [Version history](CHANGELOG.md)
+**[Download QLauncher 1.80](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/latest)** · [Server setup and prompt](docs/SERVER_SETUP.md) · [Version history](CHANGELOG.md)
 
 | Platform | Download | Installation |
 | --- | --- | --- |
-| Windows x64 | [Windows installer (.msi)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.79/TurboQuant_QLauncher-Windows-1.79-Setup-r1-x64.msi) | Open the MSI, choose the program folder, and select **Install** or **Update**. |
-| Linux x86-64 (Ubuntu 24.04 or a compatible DEB distribution, glibc 2.39+) | [Linux package (.deb)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.79/TurboQuant_QLauncher-Linux-1.79-r1-amd64.deb) | Open the DEB in your package manager and select **Install**. |
-| macOS Apple Silicon (macOS 27.0+) | [Mac setup (.zip)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.79/TurboQuant_QLauncher-macOS-1.79-AppleSilicon-Setup.zip) · [Mac app (.zip)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.79/TurboQuant_QLauncher-macOS-1.79-AppleSilicon.zip) | Unzip and open Setup, or move the app to Applications. Both are ad-hoc signed and are not notarized. |
+| Windows x64 | [Windows installer (.msi)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.80/TurboQuant_QLauncher-Windows-1.80-Setup-r1-x64.msi) | Open the MSI, choose the program folder, and select **Install** or **Update**. |
+| Linux x86-64 (Ubuntu 24.04 or a compatible DEB distribution, glibc 2.39+) | [Linux package (.deb)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.80/TurboQuant_QLauncher-Linux-1.80-r1-amd64.deb) | Open the DEB in your package manager and select **Install**. |
+| macOS Apple Silicon (macOS 27.0+) | [Mac setup (.zip)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.80/TurboQuant_QLauncher-macOS-1.80-AppleSilicon-Setup.zip) · [Mac app (.zip)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.80/TurboQuant_QLauncher-macOS-1.80-AppleSilicon.zip) | Unzip and open Setup, or move the app to Applications. Both are ad-hoc signed and are not notarized. |
 
-Linux also offers an optional [per-user setup](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.79/TurboQuant_QLauncher-Linux-1.79-User-Setup-x86_64.run), independent of the DEB package. Both use the same per-user settings.
+Linux also offers an optional [per-user setup](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.80/TurboQuant_QLauncher-Linux-1.80-User-Setup-x86_64.run), independent of the DEB package. Both use the same per-user settings.
 
 The native launcher manages separately installed models and inference servers.
 
-## What's new in 1.79
+## What's new in 1.80
 
-- **Runtimes menu.** A **Runtimes ▾** button below **TurboQuant** lists further inference runtimes: oMLX and Osaurus on Apple Silicon, tqLLM, and SGLang and vLLM on Linux and Windows. Entries that do not apply to the current computer are greyed out. Choose a runtime to see its models as cards; **Start**, **Browser** and **Stop** work as with llama.cpp, on the selected GPU.
-- **Stop releases the memory.** **Stop** unloads the model and ends a runtime server that QLauncher started. A server that was already running before is only unloaded.
-- **Tested so far:** oMLX with an MLX model on Apple Silicon and tqLLM with a GGUF model on Linux. SGLang, vLLM and Osaurus have not yet been tested with a live server.
-- **Runtime output in the Server Log.** Output of the runtime servers appears in the Server Log; API keys and passwords are masked.
-- **Why a model is missing.** A line below the model heading names model folders that the selected engine cannot load and gives the reason. It replaces **More → Other installed models**.
-- **macOS.** The app has its own menu bar, starts without a briefly visible empty window, and reacts at once after a menu has been used.
-- **Smaller windows.** The main window can shrink to 640×420; the compact layout hides options, server builds and the docked log.
+- **Runtimes are easier to set up.** **More → First steps** now explains where QLauncher looks for oMLX, Osaurus, tqLLM, SGLang and vLLM: install locations, environment variables, ports, API keys and model folders. The copyable assistant prompt points to these details, so an AI assistant can install and connect a runtime with you.
+- **oMLX with HTTPS.** When oMLX 0.8.6 or later serves a separate HTTPS port, QLauncher keeps using its local HTTP port. A model that oMLX is still unloading no longer makes **Start** fail; QLauncher waits for it.
+- **Qwen4 on tqLLM.** Hugging Face Qwen4 MoE folders now appear as tqLLM model cards.
+- **vLLM.** A vLLM installed in a Python environment starts through `vllm serve`; the older entry point is being removed by vLLM.
+
+Runtimes tested live so far: oMLX on Apple Silicon and tqLLM on Linux. SGLang, vLLM and Osaurus have not yet been tested with a live server.
 
 ## Quick start
 
 **Need help setting up a server?** In QLauncher, open **More → First steps** and copy the included prompt into your preferred AI assistant. Setting up compatible server builds, accelerators, models and profiles can be complex; the prompt helps the assistant guide you through your platform and verify the result. Review commands before running them, and do not share passwords, API keys or identifying local paths. The same guide and prompt are available in [Server setup and prompt](docs/SERVER_SETUP.md).
 
-1. Install the package for your operating system from the table above. On Linux you can also run `sudo apt install ./TurboQuant_QLauncher-Linux-1.79-r1-amd64.deb` from the download directory.
+1. Install the package for your operating system from the table above. On Linux you can also run `sudo apt install ./TurboQuant_QLauncher-Linux-1.80-r1-amd64.deb` from the download directory.
 2. Open **TurboQuant QLauncher** from the Windows desktop or Start menu, from the Linux application menu, or from Applications on macOS. The Linux launcher adds a desktop shortcut on first launch when a desktop folder is available.
 3. Get a compatible inference engine and model. For llama.cpp you need a server build and a GGUF model. [Server builds](#get-a-llama-server-build) · [GGUF models](https://huggingface.co/models?search=GGUF)
 4. Open **Setup**. Add your model folder under **Models**, choose the server or profile under **Runtime**, and select **Save settings**.

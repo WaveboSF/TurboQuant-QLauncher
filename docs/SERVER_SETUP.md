@@ -9,7 +9,7 @@ QLauncher manages a compatible inference server. Install a server and obtain a m
 | A supported GGUF model | An official [llama.cpp release](https://github.com/ggml-org/llama.cpp/releases) with `llama-server`, or a build from its [source repository](https://github.com/ggml-org/llama.cpp). |
 | A model for a particular TurboQuant fork | That fork's own source and instructions. Check the model, cache formats and platform before building. |
 | A supported Flash-Next, Inkling or Ling profile | The [Strata project](https://github.com/Niko1221/Strata) and the engine and files for that model. A `.strata` file needs its matching engine and profile. |
-| Apple Silicon and an MLX model | [oMLX](https://github.com/jundot/omlx) or [Osaurus](https://github.com/dinoki-ai/osaurus); Osaurus also runs JANG packages. MLX and GGUF are different formats. |
+| Apple Silicon and an MLX model | [oMLX](https://github.com/jundot/omlx) or [Osaurus](https://github.com/osaurus-ai/osaurus); Osaurus also runs JANG packages. MLX and GGUF are different formats. |
 | A Qwen, Inkling-2, MiniMax or GLM-5-Next model for tqLLM | [tqLLM](https://github.com/turbo-tan/tqllm) (`tqserve`), on NVIDIA GPUs or Apple Silicon. |
 | A Safetensors model on an NVIDIA GPU (Linux, Windows) | [SGLang](https://github.com/sgl-project/sglang) or [vLLM](https://github.com/vllm-project/vllm), installed natively, in Python, as a local Docker image or (Windows) in WSL. |
 

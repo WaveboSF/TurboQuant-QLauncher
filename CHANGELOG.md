@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.80
+
+- First steps explains where QLauncher finds each runtime of the Runtimes menu (install locations, environment variables, ports, API keys, model folders) and links the official projects; the assistant prompt points to it.
+- oMLX: with TLS enabled (oMLX 0.8.6+) or a wildcard host, QLauncher uses oMLX's local HTTP port. Loading a model while oMLX is still unloading it waits instead of failing.
+- tqLLM: Hugging Face Qwen4 MoE folders are offered as model cards.
+- vLLM: a Python installation is started through `vllm serve`.
+- Installer revisions: Linux DEB 1.80-1, Windows MSI 1.80.0.
+
 ## 1.79
 
 - Added a **Runtimes ▾** menu below TurboQuant for oMLX and Osaurus (Apple Silicon), tqLLM, SGLang and vLLM (Linux and Windows). Entries that do not apply to the current computer are greyed out. Runtime models appear as cards with Start, Browser and Stop and use the selected GPU.
