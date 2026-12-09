@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.81
+
+- Ctx can be changed in the Runtimes view for tqLLM, SGLang and vLLM and is saved, even when Strata was the last engine; before, it had to be changed under llama.cpp.
+- SGLang and vLLM receive Ctx (`--context-length` / `--max-model-len`), limited to what the engine accepts for the model including RoPE scaling; a configured container keeps its own setting (noted in the Server Log).
+- oMLX and Osaurus keep the context in their own model settings; Ctx is greyed out for them.
+- Installer revisions: Linux DEB 1.81-1, Windows MSI 1.81.0.
+
 ## 1.80
 
 - First steps explains where QLauncher finds each runtime of the Runtimes menu (install locations, environment variables, ports, API keys, model folders) and links the official projects; the assistant prompt points to it.
