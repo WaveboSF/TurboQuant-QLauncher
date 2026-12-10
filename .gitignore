@@ -15,3 +15,6 @@ TurboQuant_Benchmark_results*.md
 *.deb
 *.lock.claim
 QLauncher_ReviewPrompt*.md
+
+# Local working copies of public release drafts and assets
+/.release-v*/

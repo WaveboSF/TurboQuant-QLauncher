@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.84
+
+- Drag the small centered grip or the **Server Log** header up to see more log output, or down to see more models. QLauncher remembers the split on the next launch.
+- **More → First steps** walks through a first model, NVIDIA RTX and Apple Silicon in three diagrams. Copy the setup prompt for help with your hardware and model format. The zoom buttons use the same artwork as the main window as soon as the guide opens.
+- **Benchmark** and **Benchmark All** change their label colour during a run and return to the theme colour when it finishes.
+- For GGUF vision models, the launcher recognizes matching family-named projector files as well as conventional `mmproj` names. The setup guide explains how to check the pairing with two images.
+
+Installer versions for this release are 1.84-7 (Debian) and 1.84.6 (Windows MSI).
+
 ## 1.82
 
 - Ctx sets the context of oMLX models (oMLX's per-model `max_context_window`, set through its admin API before loading). oMLX has its own Ctx value; Auto leaves oMLX's setting untouched; a model oMLX already has loaded is not changed.
