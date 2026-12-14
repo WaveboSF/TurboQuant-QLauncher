@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.85
+
+- **Flash-Next / Strata** lists models with matching profiles first and brings your saved selection into view. SC117 cards show the model family even when the file name omits it.
+- **Setup → Runtime** keeps separate Qwen4 profiles for native Strata tiers and prepared GGUF shards. You can switch between Ultra and GSQ-RCO without replacing either profile.
+- **More → First steps** explains the model files, PLE table, tokenizer and optional multi-token prediction (MTP). Apple Silicon uses the Metal conversion for Strata tiers. The current GSQ-RCO engine supports NVIDIA and AMD.
+
+**Tested on Linux and macOS only.** Windows packages were built without a Windows runtime test. The standard Qwen4 q4-lite route uses one GPU. Separate two-GPU experiments are preliminary.
+
 ## 1.84
 
 - Drag the small centered grip or the **Server Log** header up to see more log output, or down to see more models. QLauncher remembers the split on the next launch.
