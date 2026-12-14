@@ -18,6 +18,7 @@ Portable bundles are available for [Windows x64](https://github.com/WaveboSF/Tur
 
 ## What's new in 1.85
 
+- **Apple Silicon update (build 1.85.2)** fixes a startup issue with Qwen4 Ultra. With one matching standard Metal profile, QLauncher can now select the Apple GPU even if the previous session used the CPU. Manual Qwen4 profiles take priority.
 - **Flash-Next / Strata** lists models with matching profiles first and brings your saved selection into view. SC117 cards show the model family even when the file name omits it.
 - **Setup → Runtime** keeps separate Qwen4 profiles for native Strata tiers and prepared GGUF shards. You can switch between Ultra and GSQ-RCO without replacing either profile.
 - **More → First steps** explains the model files, PLE table, tokenizer and optional multi-token prediction (MTP). Apple Silicon uses the Metal conversion for Strata tiers. The current GSQ-RCO engine supports NVIDIA and AMD.

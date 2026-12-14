@@ -21,7 +21,10 @@ In QLauncher, add the model directory under **Setup → Models**. Under **Runtim
 
 1. Install Strata Control and the engine for your device. Keep your model, tokenizer and PLE file together. Start with a modest context and one GPU.
 2. For **Compact, Balanced or Ultra on NVIDIA**, prepare the tier's profile in Control. Check the model, PLE and converted tokenizer. Enable MTP only with the matching sidecar. In **Setup → Runtime**, choose **Qwen4 Strata profile JSON**.
-3. For **Apple Silicon**, use Control's Metal conversion. Keep the original weights in place. Add the directory containing the converted GGUF under **Setup → Models**, select the Metal profile and choose Control's `bin/strata` with empty prefix arguments. Keep the MTP `rt` directory beside `mtp-q2_0.gguf` and retain the source sidecar.
+3. For **Apple Silicon**, convert Compact, Balanced or Ultra with Strata Control. Keep the original weights and PLE file in place. For MTP, keep the `rt` directory beside `mtp-q2_0.gguf` and retain the source sidecar.
+   - Under **Setup → Runtime**, choose Control's `bin/strata` and leave the prefix arguments empty. Under **Setup → Models**, add the folder containing the converted GGUF.
+   - In Mac build **1.85.2**, automatic detection uses matching Control and q4-lite installations and a single standard Metal profile next to the converted GGUF. Leave both Qwen4 profile fields empty to use it. Explicit settings take priority.
+   - For a custom layout or multiple profiles, choose the trusted Metal JSON under **Setup → Runtime → Qwen4 Strata profile JSON**. After rescanning, choose the converted model card, for example **SC117 · Qwen4 Ultra-Metal**. Check that the Apple GPU is selected.
 4. For **GSQ-RCO IQ3_XXS on a supported NVIDIA or AMD engine**, prepare both original GGUF files together. Keep the source mapping, pack and preparation records. For MTP prepare block 40 from the first shard. Choose **Qwen4 GGUF profile JSON** under **Setup → Runtime**. You can keep the Ultra profile in its own field.
 5. Select **Flash-Next / Strata → Rescan Models**. Select the matching card, press **Start**, wait for **Ready** and try a short chat. Check the device and MTP in the log. Repeat this check after any engine update.
 
