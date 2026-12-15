@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.86
+
+- **Change context while a model is running.** Select **Ctx**, enter a value and press Enter. QLauncher shows the proposed context before restarting the same model on the same device and port. Cancel to keep your session.
+- **See what will unload.** Click a disabled toolbar button to see which model would stop. **No** is the default. When text and Vision run together, the text model can be unloaded while Vision stays active.
+- **Switch Autoload at any time.** A green label shows that Autoload is on. The status line names the model that will load at startup.
+- **Scan GGUF folders faster.** QLauncher now buffers reads of model headers instead of reading many small fields individually.
+
+Model loading and inference were tested on Linux and macOS, including a live context change with oMLX on Apple Silicon. On Windows 11 the MSI upgrade, installed files, shortcuts and executable version were verified. Windows inference remains untested.
+
 ## 1.85
 
 - **Apple Silicon update (build 1.85.2)** fixes a startup issue with Qwen4 Ultra. With one matching standard Metal profile, QLauncher can now select the Apple GPU even if the previous session used the CPU. Manual Qwen4 profiles take priority.

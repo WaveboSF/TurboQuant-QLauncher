@@ -23,7 +23,7 @@ In QLauncher, add the model directory under **Setup → Models**. Under **Runtim
 2. For **Compact, Balanced or Ultra on NVIDIA**, prepare the tier's profile in Control. Check the model, PLE and converted tokenizer. Enable MTP only with the matching sidecar. In **Setup → Runtime**, choose **Qwen4 Strata profile JSON**.
 3. For **Apple Silicon**, convert Compact, Balanced or Ultra with Strata Control. Keep the original weights and PLE file in place. For MTP, keep the `rt` directory beside `mtp-q2_0.gguf` and retain the source sidecar.
    - Under **Setup → Runtime**, choose Control's `bin/strata` and leave the prefix arguments empty. Under **Setup → Models**, add the folder containing the converted GGUF.
-   - In Mac build **1.85.2**, automatic detection uses matching Control and q4-lite installations and a single standard Metal profile next to the converted GGUF. Leave both Qwen4 profile fields empty to use it. Explicit settings take priority.
+   - On Apple Silicon, automatic detection uses matching Control and q4-lite installations and a single standard Metal profile next to the converted GGUF. Leave both Qwen4 profile fields empty to use it. Explicit settings take priority.
    - For a custom layout or multiple profiles, choose the trusted Metal JSON under **Setup → Runtime → Qwen4 Strata profile JSON**. After rescanning, choose the converted model card, for example **SC117 · Qwen4 Ultra-Metal**. Check that the Apple GPU is selected.
 4. For **GSQ-RCO IQ3_XXS on a supported NVIDIA or AMD engine**, prepare both original GGUF files together. Keep the source mapping, pack and preparation records. For MTP prepare block 40 from the first shard. Choose **Qwen4 GGUF profile JSON** under **Setup → Runtime**. You can keep the Ultra profile in its own field.
 5. Select **Flash-Next / Strata → Rescan Models**. Select the matching card, press **Start**, wait for **Ready** and try a short chat. Check the device and MTP in the log. Repeat this check after any engine update.
@@ -60,6 +60,16 @@ Choose a runtime there to see its models as cards; Start, Browser and Stop work 
 - **SGLang and vLLM (Linux, Windows; NVIDIA):** QLauncher uses, in this order, a Docker container named under external_gpu_services in the QLauncher settings file (its model folder mounted at /model), the sglang/vllm command (SGLANG_CLI / VLLM_CLI, ~/.local/bin, PATH), a Python with the package (SGLANG_PYTHON / VLLM_PYTHON), a local Docker image (lmsysorg/sglang or vllm/vllm-openai; QLauncher never downloads images, pull one yourself) and, on Windows, WSL. Ports 30000 (SGLang) and 8000 (vLLM); keys SGLANG_API_KEY / VLLM_API_KEY. One GPU per model, the one selected on the card; Ctx is passed as --context-length (SGLang) or --max-model-len (vLLM), except to a configured container, which keeps its own setting; tensor parallelism is not passed. Cards: unquantized or non-MLX Safetensors folders with a chat config.json.
 
 When a folder from Setup → Models has no card for the selected engine, the line below the model heading names it and the reason.
+
+## Adjust a running model
+
+1. Finish any response you want to keep. Select **Ctx**, type the new token limit and press **Enter**. Review the proposed value. It can differ from your input if the model has a known maximum.
+2. Confirm to restart the text model. **Cancel** keeps the current session. Wait for **Ready**, then try a short prompt. A successful start alone does not establish how much context a full conversation can use.
+3. If memory is tight, check the selected context and the server log. If offered, return to the previous setting. With Osaurus, use the runtime's own context settings.
+
+**Autoload** can be changed without interrupting the current run. When its label is green, check the status line to see which model will load next time.
+
+If a toolbar button is disabled, click it to see which model would be unloaded. **No** or **Escape** keeps the model running. **Yes** interrupts the current reply. If text and Vision are both running, Vision stays active. Controls shared with Vision can remain locked. Required features such as mandatory MTP stay enabled. Use **Start** when the settings are ready.
 
 ## A prompt for an AI assistant
 
