@@ -10,8 +10,8 @@ Run GGUF models with CUDA or Metal. On Apple Silicon, open **Runtimes** and choo
 
 | Platform | Download | Installation |
 | --- | --- | --- |
-| Windows x64 | [Windows installer (.msi)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.87/TurboQuant_QLauncher-Windows-1.87-Setup-r1-x64.msi) | Open the MSI, choose the program folder, and select **Install** or **Update**. |
-| Linux x86-64 (Ubuntu 24.04 or a compatible DEB distribution, glibc 2.39+) | [Linux package (.deb)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.87/TurboQuant_QLauncher-Linux-1.87-r1-amd64.deb) | Open the DEB in your package manager and select **Install**. |
+| Windows x64 | [Windows installer (.msi)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.87/TurboQuant_QLauncher-Windows-1.87-Setup-r2-x64.msi) | Open the MSI, choose the program folder, and select **Install** or **Update**. |
+| Linux x86-64 (Ubuntu 24.04 or a compatible DEB distribution, glibc 2.39+) | [Linux package (.deb)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.87/TurboQuant_QLauncher-Linux-1.87-r2-amd64.deb) | Open the DEB in your package manager and select **Install**. |
 | macOS Apple Silicon (macOS 27.0+) | [Mac setup (.zip)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.87/TurboQuant_QLauncher-macOS-1.87-AppleSilicon-Setup.zip) · [Mac app (.zip)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.87/TurboQuant_QLauncher-macOS-1.87-AppleSilicon.zip) | Unzip and open Setup, or move the app to Applications. Both are ad-hoc signed and are not notarized. |
 
 Linux also offers an optional [per-user setup](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.87/TurboQuant_QLauncher-Linux-1.87-User-Setup-x86_64.run), independent of the DEB package. Both use the same per-user settings.
@@ -38,7 +38,7 @@ Portable bundles are available for [Windows x64](https://github.com/WaveboSF/Tur
 
 **Need help setting up a server?** In QLauncher, open **More → First steps** and copy the included prompt into your preferred AI assistant. Setting up compatible server builds, accelerators, models and profiles can be complex; the prompt helps the assistant guide you through your platform and verify the result. Review commands before running them, and do not share passwords, API keys or identifying local paths. The same guide and prompt are available in [Server setup and prompt](docs/SERVER_SETUP.md).
 
-1. Install the package for your operating system from the table above. On Linux you can also run `sudo apt install ./TurboQuant_QLauncher-Linux-1.87-r1-amd64.deb` from the download directory.
+1. Install the package for your operating system from the table above. On Linux you can also run `sudo apt install ./TurboQuant_QLauncher-Linux-1.87-r2-amd64.deb` from the download directory.
 2. Open **TurboQuant QLauncher** from the Windows desktop or Start menu, from the Linux application menu, or from Applications on macOS. The Linux launcher adds a desktop shortcut on first launch when a desktop folder is available.
 3. Get a compatible inference engine and model. For llama.cpp you need a server build and a GGUF model. [Server builds](#get-a-llama-server-build) · [GGUF models](https://huggingface.co/models?search=GGUF)
 4. Open **Setup**. Add your model folder under **Models**, choose the server or profile under **Runtime**, and select **Save settings**.
@@ -89,11 +89,17 @@ Thank you to [Indras-Mirror and the Xolotl contributors](https://github.com/Indr
 
 Thank you to the [llama.cpp](https://github.com/ggml-org/llama.cpp), [Strata](https://github.com/Niko1221/Strata), [TheTom](https://github.com/TheTom/llama-cpp-turboquant), [spiritbuun](https://github.com/spiritbuun/buun-llama-cpp) and [turbo-tan](https://github.com/turbo-tan/llama.cpp-tq3) teams and contributors. TurboQuant is based on [research by Zandieh et al.](https://arxiv.org/abs/2504.19874).
 
+Thanks to the teams and contributors behind [MLX](https://github.com/ml-explore/mlx), [oMLX](https://github.com/jundot/omlx) and [Osaurus](https://github.com/osaurus-ai/osaurus) for their work on Apple Silicon.
+
+We also thank David Y. Tan and the [tqLLM](https://github.com/turbo-tan/tqllm) contributors, and the teams behind [SGLang](https://github.com/sgl-project/sglang), [vLLM](https://github.com/vllm-project/vllm), [Project Maya](https://github.com/mw00/project-maya) and [Atomic Engine](https://github.com/AtomicBot-ai/atomic-engine).
+
+Thanks to [Meta](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF) for Muse Glimmer 1.5 and to [ruanslv and the llama.cpp contributors](https://github.com/ggml-org/llama.cpp/pull/35153) for its vision and video support. The context-depth tests in Bench All draw on benchmark work shared by [Madreag and TheTom](https://github.com/ggml-org/llama.cpp/discussions/20969).
+
 DFlash2 builds on the original [DFlash research and project](https://github.com/z-lab/dflash) and [Inco AI's DFlash2 work](https://inco.ai/blog/dflash2/). Thanks to [SubSir and the llama.cpp contributors](https://github.com/ggml-org/llama.cpp/pull/27342), [iSevenDays and contributors](https://github.com/ggml-org/llama.cpp/pull/31904), [Ricursive Intelligence](https://huggingface.co/ricursiveAI/Ripple-65B-Preview-DFlash2) and [ashbash](https://huggingface.co/ashbash/Ripple-65B-Preview-DFlash2-GGUF) for the engine, models and conversion.
 
 We also thank [seanrasch](https://github.com/seanrasch), [AmesianX](https://github.com/AmesianX), [primoco](https://github.com/primoco), and the [Rust](https://www.rust-lang.org/), [Tcl/Tk](https://www.tcl-lang.org/), [FreeType](https://freetype.org/) and [Ubuntu Font Family](https://design.ubuntu.com/font/) contributors. Development and documentation were assisted by [Claude](https://www.anthropic.com/claude) and [OpenAI Codex](https://openai.com/codex/).
 
-QLauncher is an independent community project under the [MIT License](LICENSE). Release packages include the full third-party notices and licenses; external servers and models carry their own terms.
+QLauncher is an independent community project under the [MIT License](LICENSE). Open **Credits / Licenses** in QLauncher for acknowledgements and third-party notices. External servers and models carry their own terms.
 
 ## Older Python version
 
