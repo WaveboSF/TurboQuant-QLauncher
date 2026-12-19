@@ -1,10 +1,12 @@
 # TurboQuant QLauncher
 
-The first versions of TurboQuant QLauncher were written in Python. I switched to **native Rust binaries** to make releases easier for me to package and the launcher easier for you to install. On Linux, Windows and macOS with Apple Silicon, you can use QLauncher without setting up Python.
+TurboQuant QLauncher is a native Rust desktop app for running local LLMs on Linux, Windows and Apple Silicon Macs. Switch server builds and benchmark compatible models from one window. QLauncher supports llama.cpp, TurboQuant, Flash-Next / Strata and Xolotl.
 
-QLauncher works with llama.cpp / TurboQuant, Flash-Next / Strata and Xolotl. Choose a model, an inference server and a device in one window. QLauncher helps you manage server builds, context settings and benchmarks, and opens the local server in your browser.
+Run GGUF models with CUDA or Metal. On Apple Silicon, open **Runtimes** and choose **oMLX** or **Osaurus** for MLX models.
 
 **[Download QLauncher 1.87](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/tag/v1.87)** · [Server setup and prompt](docs/SERVER_SETUP.md) · [Version history](CHANGELOG.md)
+
+![QLauncher 1.87 on Linux with Muse Glimmer selected above an enlarged Runtimes menu. The oMLX and Osaurus entries are available on Apple Silicon.](docs/qlauncher-runtimes.png)
 
 | Platform | Download | Installation |
 | --- | --- | --- |
@@ -25,9 +27,14 @@ Portable bundles are available for [Windows x64](https://github.com/WaveboSF/Tur
 
 [Set up Muse Glimmer 1.5](docs/SERVER_SETUP.md#muse-glimmer-15) · [Check which sampling settings apply](docs/SERVER_SETUP.md#sampling-defaults)
 
+## Quick start
+
+<details>
+<summary>View the First steps guide in QLauncher</summary>
+
 ![First steps in QLauncher 1.84](screenshot.png)
 
-## Quick start
+</details>
 
 **Need help setting up a server?** In QLauncher, open **More → First steps** and copy the included prompt into your preferred AI assistant. Setting up compatible server builds, accelerators, models and profiles can be complex; the prompt helps the assistant guide you through your platform and verify the result. Review commands before running them, and do not share passwords, API keys or identifying local paths. The same guide and prompt are available in [Server setup and prompt](docs/SERVER_SETUP.md).
 
