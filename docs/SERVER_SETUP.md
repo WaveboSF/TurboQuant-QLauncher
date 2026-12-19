@@ -17,6 +17,30 @@ For llama.cpp, first check whether an official prebuilt archive already matches 
 
 In QLauncher, add the model directory under **Setup → Models**. Under **Runtime**, browse to `llama-server` or `llama-server.exe`, or use **Find server builds…** on the parent folder. For Strata or Xolotl, configure the corresponding executable and matching profile and companion files. On Apple Silicon, a Strata Metal route needs Strata Control, the Metal engine and a compatible profile; their version numbers can differ. The current QLauncher Xolotl/Inkling route requires NVIDIA/CUDA. Strata Metal support alone does not establish Xolotl/Inkling support on Apple Silicon. Save settings, select the model and device, and press **Start**. After **Ready**, open **Browser**. Exact support varies with the model, server version, device and driver.
 
+## Sampling defaults
+
+QLauncher 1.87 applies presets when it recognizes a supported model file. For llama.cpp Text and Vision servers these can include temperature, top-p, top-k, min-p, presence penalty and repetition penalty. Values can differ between thinking and non-thinking modes. If the mode is undetermined, the launcher leaves conflicting values to the runtime. An unmatched model keeps its runtime defaults.
+
+1. Select the model and check the values displayed by the launcher. Explicit server flags and environment settings take priority over a preset.
+2. Start the server. For llama.cpp, check `default_generation_settings.params` at the local server's `/props` endpoint when available.
+3. Check what the client sends. A request containing `"temperature": 0.6` uses that value even when the server default is 1.0. Omit a parameter in the client to inherit the server setting.
+
+For Strata and oMLX, QLauncher quick chat can supply missing values while respecting saved settings. Other clients can specify their own values. Changing a launcher default cannot change a value already sent by a client.
+
+## Muse Glimmer 1.5
+
+Choose **llama.cpp** for the [official INT4 GGUF files](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF). Keep the original filenames in one model directory.
+
+| File | Purpose |
+| --- | --- |
+| `Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf` | Select this main model in QLauncher. |
+| `mmproj-Muse-Glimmer-1.5-30B-INT4.gguf` | Matching projector required for both Text and Vision. |
+| `dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf` | Matching draft required when DFlash2 is on. |
+
+Use a server build that supports the 1.5 projector and native `draft-dflash2`. [llama.cpp b13489](https://github.com/ggml-org/llama.cpp/releases/tag/b13489) was tested with these files on Linux CUDA and Apple Silicon Metal. If the model is missing from an MLX view, switch to **llama.cpp**, select the compatible build and rescan the model folder.
+
+A fresh Muse profile uses **Xhigh** and enables **DFlash2**. Try **Low** for short conversations. Without a draft, turn DFlash2 off before starting. The projector is still required. Start with a modest context and try one short text request. If your server returns draft statistics, look for accepted draft tokens to confirm that speculation is working. Compare response times with your own prompts and hardware.
+
 ## Qwen4-35B-A3B in Strata
 
 1. Install Strata Control and the engine for your device. Keep your model, tokenizer and PLE file together. Start with a modest context and one GPU.
@@ -58,6 +82,8 @@ Choose a runtime there to see its models as cards; Start, Browser and Stop work 
 - **Osaurus (Apple Silicon):** install Osaurus.app (or put the osaurus CLI on PATH, or set OSAURUS_CLI). Models belong in ~/MLXModels, ~/Documents/MLXModels or the folder chosen in Osaurus settings. Cards: MLX-quantized folders and JANG packages (jang_config.json). Default port 1337; an API key is optional (OSAURUS_API_KEY).
 - **tqLLM (all platforms):** QLauncher starts tqserve from TQSERVE_CLI, ~/.local/bin, /opt/homebrew/bin or /usr/local/bin (macOS), %LOCALAPPDATA%\Programs\tqllm (Windows) or PATH, on port 8086 (TQLLM_PORT). Ctx is passed as --context. Cards: GGUF and Safetensors models of architectures QLauncher recognizes for tqLLM (currently Qwen 3.x and 4, Inkling-2, MiniMax, GLM-5-Next; a folder without a card is named in the line below the model heading), .tqfn files, and MLX Qwen 3/4 folders on Apple Silicon. Models in ~/.cache/tqllm/models are found as well.
 - **SGLang and vLLM (Linux, Windows; NVIDIA):** QLauncher uses, in this order, a Docker container named under external_gpu_services in the QLauncher settings file (its model folder mounted at /model), the sglang/vllm command (SGLANG_CLI / VLLM_CLI, ~/.local/bin, PATH), a Python with the package (SGLANG_PYTHON / VLLM_PYTHON), a local Docker image (lmsysorg/sglang or vllm/vllm-openai; QLauncher never downloads images, pull one yourself) and, on Windows, WSL. Ports 30000 (SGLang) and 8000 (vLLM); keys SGLANG_API_KEY / VLLM_API_KEY. One GPU per model, the one selected on the card; Ctx is passed as --context-length (SGLang) or --max-model-len (vLLM), except to a configured container, which keeps its own setting; tensor parallelism is not passed. Cards: unquantized or non-MLX Safetensors folders with a chat config.json.
+
+- **Maya (Linux x86-64, CUDA 13)** requires a separate trusted runtime installation. Set `QL_MAYA_HOME` to its absolute path. Keep model data in a registered library or the runtime's models folder. Select **Runtimes → Maya**, rescan and choose one NVIDIA GPU. DeepSeek V4.1 Flash 1214 Maya-S and Megazord use Project Maya. The supported original GSQ-RCO variants use Atomic Engine. Keep the matching shards and support files together. See **More → First steps** for details.
 
 When a folder from Setup → Models has no card for the selected engine, the line below the model heading names it and the reason.
 

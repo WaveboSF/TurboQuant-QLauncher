@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.87
+
+- **Model-specific sampling defaults.** QLauncher now passes supported presets to llama.cpp when it starts a Text or Vision server. For example, Muse Glimmer 1.5 starts with temperature 1.0, top-p 0.95 and top-k 64. If a chat client sends temperature 0.6, that request uses 0.6.
+- **Muse Glimmer 1.5.** Select the main INT4 GGUF and QLauncher checks for the matching projector and optional DFlash2 draft. Choose Low for short replies or increase the reasoning effort for harder tasks. Your Muse choices are saved separately.
+- **Linux Maya support.** The Runtimes menu shows the engine version for the selected model. QLauncher checks the required model parts before launch and reports startup failures.
+- **Model list improvements.** Cards fit the window more closely. Partially visible rows hint that the list can scroll, and switching models keeps your place.
+
 ## 1.86
 
 - **Change context while a model is running.** Select **Ctx**, enter a value and press Enter. QLauncher shows the proposed context before restarting the same model on the same device and port. Cancel to keep your session.
