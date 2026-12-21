@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.89
+
+- **Context and memory.** For supported GGUF files, the model card estimates the KV cache at the selected context size and precision. It also shows the image projector and compatible DFlash head when enabled.
+- **Apple Silicon.** The start check combines Metal and host allocations against the estimated available unified memory.
+- **NVIDIA GPUs.** The start check compares each GPU with its own budget, including layer splits. If free memory drops while a smaller context is being checked, QLauncher can repeat the search once.
+- **Muse Glimmer DFlash2.** A fixed-context GPU launch now requires a working memory estimate. If the check is unavailable, check the selected server, its `llama-fit-params` utility and the matching draft file, or turn off DFlash2.
+
 ## 1.88
 
 - **CHiPS Q4 and Q6.** Select either Muse Glimmer 1.5 CHiPS Abliterated GGUF and switch on DFlash2. Both models use a single shared pair of companion files. QLauncher checks the projector and draft before starting Text or Vision.
