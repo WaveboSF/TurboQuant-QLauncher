@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.90
+
+- **Resume long chats after a restart.** When your chat client resends the conversation, the primary llama.cpp server can reuse prompt data saved on disk. The optional SSD cache starts with a 12 GiB limit per profile. It is off by default because cache files can contain readable chat text.
+- **Check both GPUs before loading Muse Glimmer.** With two RTX cards, hover over the **Comb.GPU** meter to see the estimate, free memory and 1 GiB reserve for each card. **Check GPU split** means one card may run short even when the total looks sufficient.
+
+In one [Linux restart test](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/tag/v1.90) with CHiPS Q6 at 512,000 tokens, the server reused 510,969 tokens and processed 23 new ones. The first follow-up took 13.63 seconds from opening QLauncher to receiving the answer, including 4.43 seconds after the server was ready. Timings depend on the model, hardware and conversation.
+
 ## 1.89
 
 - **Context and memory.** For supported GGUF files, the model card estimates the KV cache at the selected context size and precision. It also shows the image projector and compatible DFlash head when enabled.

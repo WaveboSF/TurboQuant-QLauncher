@@ -17,9 +17,24 @@ For llama.cpp, first check whether an official prebuilt archive already matches 
 
 In QLauncher, add the model directory under **Setup → Models**. Under **Runtime**, browse to `llama-server` or `llama-server.exe`, or use **Find server builds…** on the parent folder. For Strata or Xolotl, configure the corresponding executable and matching profile and companion files. On Apple Silicon, a Strata Metal route needs Strata Control, the Metal engine and a compatible profile; their version numbers can differ. The current QLauncher Xolotl/Inkling route requires NVIDIA/CUDA. Strata Metal support alone does not establish Xolotl/Inkling support on Apple Silicon. Save settings, select the model and device, and press **Start**. After **Ready**, open **Browser**. Exact support varies with the model, server version, device and driver.
 
+## SSD prompt cache
+
+QLauncher 1.90 adds an optional SSD cache for the primary llama.cpp server. After a restart, your client must resend the chat history. The server can then skip processing the portion of the prompt that matches a saved entry. The cache does not reduce the GPU memory required to load the model.
+
+**Privacy.** This feature is off by default. Cache files can contain readable conversation data. Use a private local profile and keep its `prompt-cache-v1` folder out of shared folders and support reports.
+
+1. Choose a compatible server such as [llama.cpp b13489](https://github.com/ggml-org/llama.cpp/releases/tag/b13489). Check that `llama-server --help` lists both `--cache-disk` and `--cache-disk-max-size`. Keep the RAM cache enabled.
+2. Stop the model and open **Setup → Runtime → llama.cpp → llama.cpp options**. Enable **SSD cache · save prompts automatically**, set **Cache limit (GiB)** and save. The initial limit is 12 GiB. Choose between 1 and 512 GiB. All models in this profile share the limit.
+3. Start the model and use your chat client as usual. When you finish, press **Stop** and let the server exit normally so it can write eligible prompts. A forced exit can lose the latest entry.
+4. Restart the same model with matching settings, reopen the chat in your client and send a follow-up. Changing the model, chat template, KV format or an early message can force the server to process the prompt again. Short prompts may be skipped.
+
+**Managing space.** The server removes older entries as it writes. Leave room for one extra file during a save. To remove existing entries, stop the model, choose **Clear cache…** and confirm. This clears cached prompts for all models in this profile. It leaves your models, client history and other profiles intact. Turning off caching alone leaves existing files on disk.
+
+The [llama.cpp disk prompt cache](https://github.com/ggml-org/llama.cpp/blob/b4db4ebf8/tools/server/README.md#prompt-cache-on-disk) is experimental. This setting does not affect the separate Vision server or external runtimes.
+
 ## Sampling defaults
 
-QLauncher 1.89 applies presets when it recognizes a supported model file. For llama.cpp Text and Vision servers these can include temperature, top-p, top-k, min-p, presence penalty and repetition penalty. Values can differ between thinking and non-thinking modes. If the mode is undetermined, the launcher leaves conflicting values to the runtime. An unmatched model keeps its runtime defaults.
+QLauncher 1.90 applies presets when it recognizes a supported model file. For llama.cpp Text and Vision servers these can include temperature, top-p, top-k, min-p, presence penalty and repetition penalty. Values can differ between thinking and non-thinking modes. If the mode is undetermined, the launcher leaves conflicting values to the runtime. An unmatched model keeps its runtime defaults.
 
 1. Select the model and check the values displayed by the launcher. Explicit server flags and environment settings take priority over a preset.
 2. Start the server. For llama.cpp, check `default_generation_settings.params` at the local server's `/props` endpoint when available.
@@ -59,6 +74,10 @@ Use the [official INT4 GGUF files](https://huggingface.co/meta-models/Muse-Glimm
 Use a server build that supports the 1.5 projector and native `draft-dflash2`. [llama.cpp b13489](https://github.com/ggml-org/llama.cpp/releases/tag/b13489) was tested with these files on Linux CUDA and Apple Silicon Metal. If the model is missing from an MLX view, switch to **llama.cpp**, select the compatible build and rescan the model folder.
 
 A fresh Muse profile uses **Xhigh** and enables **DFlash2**. Try **Low** for short conversations. Without a draft, turn DFlash2 off before starting. The projector is still required. Start with a modest context and try one short text request. If your server returns draft statistics, look for accepted draft tokens to confirm that speculation is working. Compare response times with your own prompts and hardware.
+
+### Check memory on two RTX cards
+
+Select **Comb.GPU** and hover over the meter to see each card’s estimated share and available memory. The estimate leaves 1 GiB of headroom on each card. The meter reflects the card with less headroom after that reserve. If you see **Check GPU split**, try a smaller context or free memory on the constrained card. The start check uses the server’s memory probe when available.
 
 ## Qwen4-35B-A3B in Strata
 
