@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.88
+
+- **CHiPS Q4 and Q6.** Select either Muse Glimmer 1.5 CHiPS Abliterated GGUF and switch on DFlash2. Both models use a single shared pair of companion files. QLauncher checks the projector and draft before starting Text or Vision.
+- **Model settings.** The CHiPS preset uses temperature 1.0, top-p 0.95, top-k 64 and min-p 0. Client requests can override these defaults. The original INT4 model keeps its own draft and projector.
+- **Portable server paths.** When a server lives inside an instance folder, QLauncher can keep the path relative as you move that folder. External server paths remain absolute.
+
 ## 1.87
 
 - **Model-specific sampling defaults.** QLauncher now passes supported presets to llama.cpp when it starts a Text or Vision server. For example, Muse Glimmer 1.5 starts with temperature 1.0, top-p 0.95 and top-k 64. If a chat client sends temperature 0.6, that request uses 0.6.

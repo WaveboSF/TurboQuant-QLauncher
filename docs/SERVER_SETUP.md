@@ -19,7 +19,7 @@ In QLauncher, add the model directory under **Setup → Models**. Under **Runtim
 
 ## Sampling defaults
 
-QLauncher 1.87 applies presets when it recognizes a supported model file. For llama.cpp Text and Vision servers these can include temperature, top-p, top-k, min-p, presence penalty and repetition penalty. Values can differ between thinking and non-thinking modes. If the mode is undetermined, the launcher leaves conflicting values to the runtime. An unmatched model keeps its runtime defaults.
+QLauncher 1.88 applies presets when it recognizes a supported model file. For llama.cpp Text and Vision servers these can include temperature, top-p, top-k, min-p, presence penalty and repetition penalty. Values can differ between thinking and non-thinking modes. If the mode is undetermined, the launcher leaves conflicting values to the runtime. An unmatched model keeps its runtime defaults.
 
 1. Select the model and check the values displayed by the launcher. Explicit server flags and environment settings take priority over a preset.
 2. Start the server. For llama.cpp, check `default_generation_settings.params` at the local server's `/props` endpoint when available.
@@ -29,13 +29,32 @@ For Strata and oMLX, QLauncher quick chat can supply missing values while respec
 
 ## Muse Glimmer 1.5
 
-Choose **llama.cpp** for the [official INT4 GGUF files](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF). Keep the original filenames in one model directory.
+Choose **llama.cpp** and keep each model family in its own folder. Select a main model in QLauncher. Leave the projector and draft beside it with their original filenames.
+
+### CHiPS Abliterated
+
+Download one or both [CHiPS main models](https://huggingface.co/Kujirachan/Muse-Glimmer-1.5-30B-CHiPS-Abliterated-GGUF) and the [matching Unsloth companion files](https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF). One copy of the Q4_K_M projector and draft serves both target models.
+
+| File | Purpose |
+| --- | --- |
+| `Muse-Glimmer-1.5-30B-CHiPS-Abliterated-UD-Q4_K_XL.gguf` | Selectable Q4 target |
+| `Muse-Glimmer-1.5-30B-CHiPS-Abliterated-UD-Q6_K_XL.gguf` | Selectable Q6 target |
+| `mmproj-Muse-Glimmer-1.5-30B-Q4_K_M.gguf` | Projector for Text and Vision |
+| `dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf` | Draft required with DFlash2 enabled |
+
+Select **Low** for a short test. Start at 32,768 tokens if memory allows. The Q6 target, draft, projector and context must all fit. Reduce the context or use a compatible combined GPU configuration if a single GPU runs out of memory. For a comparison, turn DFlash2 off and repeat the same request.
+
+### Original INT4
+
+Use the [official INT4 GGUF files](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF). Keep the original filenames in one model directory.
 
 | File | Purpose |
 | --- | --- |
 | `Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf` | Select this main model in QLauncher. |
 | `mmproj-Muse-Glimmer-1.5-30B-INT4.gguf` | Matching projector required for both Text and Vision. |
 | `dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf` | Matching draft required when DFlash2 is on. |
+
+### Start either variant
 
 Use a server build that supports the 1.5 projector and native `draft-dflash2`. [llama.cpp b13489](https://github.com/ggml-org/llama.cpp/releases/tag/b13489) was tested with these files on Linux CUDA and Apple Silicon Metal. If the model is missing from an MLX view, switch to **llama.cpp**, select the compatible build and rescan the model folder.
 
