@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.91
+
+- **Choose how much a model thinks.** For llama.cpp text models, click **Thinking** to cycle through **Full → 1536 → Off**. QLauncher remembers your choice for each model file. Servers without token budget support skip the middle setting.
+- **See what the runtime is using.** Named levels such as **Low** keep their labels. When Strata reports a token limit, you can distinguish the current budget from the setting for the next start.
+
+[How to use the thinking controls](docs/SERVER_SETUP.md#thinking-controls)
+
 ## 1.90
 
 - **Resume long chats after a restart.** When your chat client resends the conversation, the primary llama.cpp server can reuse prompt data saved on disk. The optional SSD cache starts with a 12 GiB limit per profile. It is off by default because cache files can contain readable chat text.

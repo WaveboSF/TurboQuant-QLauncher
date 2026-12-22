@@ -19,7 +19,7 @@ In QLauncher, add the model directory under **Setup → Models**. Under **Runtim
 
 ## SSD prompt cache
 
-QLauncher 1.90 adds an optional SSD cache for the primary llama.cpp server. After a restart, your client must resend the chat history. The server can then skip processing the portion of the prompt that matches a saved entry. The cache does not reduce the GPU memory required to load the model.
+QLauncher offers an optional SSD cache for the primary llama.cpp server. After a restart, your client must resend the chat history. The server can then skip processing the portion of the prompt that matches a saved entry. The cache does not reduce the GPU memory required to load the model.
 
 **Privacy.** This feature is off by default. Cache files can contain readable conversation data. Use a private local profile and keep its `prompt-cache-v1` folder out of shared folders and support reports.
 
@@ -32,9 +32,25 @@ QLauncher 1.90 adds an optional SSD cache for the primary llama.cpp server. Afte
 
 The [llama.cpp disk prompt cache](https://github.com/ggml-org/llama.cpp/blob/b4db4ebf8/tools/server/README.md#prompt-cache-on-disk) is experimental. This setting does not affect the separate Vision server or external runtimes.
 
+## Thinking controls
+
+Select a llama.cpp text model and click **Thinking** to cycle through three settings.
+
+| Setting | What happens when you press Start |
+| --- | --- |
+| **Full** | The model uses its default reasoning behavior. QLauncher adds no token cap. |
+| **1536** | QLauncher asks a compatible server to limit reasoning to 1,536 tokens with `--reasoning-budget 1536`. This can leave more of the output allowance for the answer. The chat template affects how the limit works. |
+| **Off** | QLauncher requests a direct answer. |
+
+A fresh installation starts at **Full**. If you previously used **Disable thinking**, that preference applies until you save a choice for the selected model file. A build without budget support skips **1536** and preserves the saved choice for compatible builds.
+
+To change this setting while the model is running, confirm the unload, choose the setting and press **Start** again. Cancel to keep the current session.
+
+Muse Glimmer 1.5 uses named levels such as **Low**. These describe reasoning effort and have no fixed token equivalent. For supported Strata profiles, choose **Reasoning** to set a level or **Auto** to restore the default. **Think max** can show a runtime budget when no named level is selected. **Next reasoning** changes the next launch. Unrecognized effort values are read-only.
+
 ## Sampling defaults
 
-QLauncher 1.90 applies presets when it recognizes a supported model file. For llama.cpp Text and Vision servers these can include temperature, top-p, top-k, min-p, presence penalty and repetition penalty. Values can differ between thinking and non-thinking modes. If the mode is undetermined, the launcher leaves conflicting values to the runtime. An unmatched model keeps its runtime defaults.
+QLauncher 1.91 applies presets when it recognizes a supported model file. For llama.cpp Text and Vision servers these can include temperature, top-p, top-k, min-p, presence penalty and repetition penalty. Values can differ between thinking and non-thinking modes. If the mode is undetermined, the launcher leaves conflicting values to the runtime. An unmatched model keeps its runtime defaults.
 
 1. Select the model and check the values displayed by the launcher. Explicit server flags and environment settings take priority over a preset.
 2. Start the server. For llama.cpp, check `default_generation_settings.params` at the local server's `/props` endpoint when available.
