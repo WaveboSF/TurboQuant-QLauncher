@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.92
+
+- **Qwen4 on NVIDIA.** QLauncher now reads the draft model location from Q4S packs. Keep the matching MTP file in place. You no longer need to make an extra copy or link called `experts.bin` for Q4S.
+- **Qwen4 on Apple Silicon.** Strata Control and the Metal engine can have different version numbers. QLauncher checks the engine named by the standard profile against the installed component manifest. An explicitly selected profile still takes priority.
+
+[Qwen4 setup](docs/SERVER_SETUP.md#qwen4-35b-a3b-in-strata)
+
 ## 1.91
 
 - **Choose how much a model thinks.** For llama.cpp text models, click **Thinking** to cycle through **Full → 1536 → Off**. QLauncher remembers your choice for each model file. Servers without token budget support skip the middle setting.

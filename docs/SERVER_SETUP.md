@@ -50,7 +50,7 @@ Muse Glimmer 1.5 uses named levels such as **Low**. These describe reasoning eff
 
 ## Sampling defaults
 
-QLauncher 1.91 applies presets when it recognizes a supported model file. For llama.cpp Text and Vision servers these can include temperature, top-p, top-k, min-p, presence penalty and repetition penalty. Values can differ between thinking and non-thinking modes. If the mode is undetermined, the launcher leaves conflicting values to the runtime. An unmatched model keeps its runtime defaults.
+QLauncher 1.92 applies presets when it recognizes a supported model file. For llama.cpp Text and Vision servers these can include temperature, top-p, top-k, min-p, presence penalty and repetition penalty. Values can differ between thinking and non-thinking modes. If the mode is undetermined, the launcher leaves conflicting values to the runtime. An unmatched model keeps its runtime defaults.
 
 1. Select the model and check the values displayed by the launcher. Explicit server flags and environment settings take priority over a preset.
 2. Start the server. For llama.cpp, check `default_generation_settings.params` at the local server's `/props` endpoint when available.
@@ -99,9 +99,11 @@ Select **Comb.GPU** and hover over the meter to see each card’s estimated shar
 
 1. Install Strata Control and the engine for your device. Keep your model, tokenizer and PLE file together. Start with a modest context and one GPU.
 2. For **Compact, Balanced or Ultra on NVIDIA**, prepare the tier's profile in Control. Check the model, PLE and converted tokenizer. Enable MTP only with the matching sidecar. In **Setup → Runtime**, choose **Qwen4 Strata profile JSON**.
+   - For a converted NVIDIA profile, add the folder containing the converted GGUF under **Setup → Models**. Keep the original weights and PLE file in place.
+   - If the MTP pack's `experts.txt` starts with `format q4s`, check that `strata_file` gives the absolute path to the matching MTP `.strata` file. Keep `dense.bin` and `dense.txt` in the pack. Other native packs still need `experts.bin`.
 3. For **Apple Silicon**, convert Compact, Balanced or Ultra with Strata Control. Keep the original weights and PLE file in place. For MTP, keep the `rt` directory beside `mtp-q2_0.gguf` and retain the source sidecar.
    - Under **Setup → Runtime**, choose Control's `bin/strata` and leave the prefix arguments empty. Under **Setup → Models**, add the folder containing the converted GGUF.
-   - On Apple Silicon, automatic detection uses matching Control and q4-lite installations and a single standard Metal profile next to the converted GGUF. Leave both Qwen4 profile fields empty to use it. Explicit settings take priority.
+   - On Apple Silicon, automatic detection uses a single standard Metal profile next to the converted GGUF. Keep the versioned Control and q4-lite directories side by side. Their versions can differ. The profile must point to the `strata` executable inside the engine directory, and the Metal component manifest must match that directory's version. Leave both Qwen4 profile fields empty to use it. Explicit settings take priority.
    - For a custom layout or multiple profiles, choose the trusted Metal JSON under **Setup → Runtime → Qwen4 Strata profile JSON**. After rescanning, choose the converted model card, for example **SC117 · Qwen4 Ultra-Metal**. Check that the Apple GPU is selected.
 4. For **GSQ-RCO IQ3_XXS on a supported NVIDIA or AMD engine**, prepare both original GGUF files together. Keep the source mapping, pack and preparation records. For MTP prepare block 40 from the first shard. Choose **Qwen4 GGUF profile JSON** under **Setup → Runtime**. You can keep the Ultra profile in its own field.
 5. Select **Flash-Next / Strata → Rescan Models**. Select the matching card, press **Start**, wait for **Ready** and try a short chat. Check the device and MTP in the log. Repeat this check after any engine update.
