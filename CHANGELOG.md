@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.93
+
+- **Muse Glimmer 1.5 on Strata.** Choose a Strata Control profile to run a compatible Muse GGUF on one NVIDIA GPU or on Apple Silicon. QLauncher checks the model, tokenizer and companion files before starting.
+- **DFlash2 and Vision.** Add a matching draft to the profile for speculative decoding. With a vision projector, send images to the same chat endpoint you use for text.
+
+[Set up Muse Glimmer on Strata](docs/SERVER_SETUP.md#muse-glimmer-with-strata)
+
 ## 1.92
 
 - **Qwen4 on NVIDIA.** QLauncher now reads the draft model location from Q4S packs. Keep the matching MTP file in place. You no longer need to make an extra copy or link called `experts.bin` for Q4S.

@@ -4,26 +4,26 @@ TurboQuant QLauncher is a native Rust desktop app for running local LLMs on Linu
 
 Run GGUF models with CUDA or Metal. On Apple Silicon, open **Runtimes** and choose **oMLX** or **Osaurus** for MLX models.
 
-**[Download QLauncher 1.92](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/tag/v1.92)** · [Server setup and prompt](docs/SERVER_SETUP.md) · [Version history](CHANGELOG.md)
+**[Download QLauncher 1.93](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/tag/v1.93)** · [Server setup and prompt](docs/SERVER_SETUP.md) · [Version history](CHANGELOG.md)
 
 ![QLauncher 1.87 on Linux with Muse Glimmer selected above an enlarged Runtimes menu. The oMLX and Osaurus entries are available on Apple Silicon.](docs/qlauncher-runtimes.png)
 
 | Platform | Download | Installation |
 | --- | --- | --- |
-| Windows x64 | [Windows installer (.msi)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.92/TurboQuant_QLauncher-Windows-1.92-Setup-x64.msi) | Open the MSI, choose the program folder, and select **Install** or **Update**. |
-| Linux x86-64 (Ubuntu 24.04 or a compatible DEB distribution, glibc 2.39+) | [Linux package (.deb)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.92/TurboQuant_QLauncher-Linux-1.92-amd64.deb) | Open the DEB in your package manager and select **Install**. |
-| macOS Apple Silicon (macOS 27.0+) | [Mac setup (.zip)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.92/TurboQuant_QLauncher-macOS-1.92-AppleSilicon-Setup.zip) · [Mac app (.zip)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.92/TurboQuant_QLauncher-macOS-1.92-AppleSilicon.zip) | Unzip and open Setup, or move the app to Applications. Both are ad-hoc signed and are not notarized. |
+| Windows x64 | [Windows installer (.msi)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.93/TurboQuant_QLauncher-Windows-1.93-Setup-x64.msi) | Open the MSI, choose the program folder, and select **Install** or **Update**. |
+| Linux x86-64 (Ubuntu 24.04 or a compatible DEB distribution, glibc 2.39+) | [Linux package (.deb)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.93/TurboQuant_QLauncher-Linux-1.93-amd64.deb) | Open the DEB in your package manager and select **Install**. |
+| macOS Apple Silicon (macOS 27.0+) | [Mac setup (.zip)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.93/TurboQuant_QLauncher-macOS-1.93-AppleSilicon-Setup.zip) · [Mac app (.zip)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.93/TurboQuant_QLauncher-macOS-1.93-AppleSilicon.zip) | Unzip and open Setup, or move the app to Applications. Both are ad-hoc signed and are not notarized. |
 
-Linux also offers an optional [per-user setup](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.92/TurboQuant_QLauncher-Linux-1.92-User-Setup-x86_64.run), independent of the DEB package. Both use the same per-user settings.
+Linux also offers an optional [per-user setup](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.93/TurboQuant_QLauncher-Linux-1.93-User-Setup-x86_64.run), independent of the DEB package. Both use the same per-user settings.
 
-Portable bundles are available for [Windows x64](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.92/TurboQuant_QLauncher-Windows-1.92.zip) and [Linux x86-64](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.92/TurboQuant_QLauncher-Linux-1.92.tar.gz). The [SHA-256 manifest](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.92/SHA256SUMS-1.92) covers all seven packages. Install models and inference servers separately.
+Portable bundles are available for [Windows x64](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.93/TurboQuant_QLauncher-Windows-1.93.zip) and [Linux x86-64](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.93/TurboQuant_QLauncher-Linux-1.93.tar.gz). The [SHA-256 manifest](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.93/SHA256SUMS-1.93) covers all seven packages. Install models and inference servers separately.
 
-## What's new in 1.92
+## What's new in 1.93
 
-- **Qwen4 on NVIDIA.** QLauncher now reads the draft model location from Q4S packs. Keep the matching MTP file in place. You no longer need to make an extra copy or link called `experts.bin` for Q4S.
-- **Qwen4 on Apple Silicon.** Strata Control and the Metal engine can have different version numbers. QLauncher checks the engine named by the standard profile against the installed component manifest. An explicitly selected profile still takes priority.
+- **Muse Glimmer 1.5 on Strata.** Choose a Strata Control profile to run a compatible Muse GGUF on one NVIDIA GPU or on Apple Silicon. QLauncher checks the model, tokenizer and companion files before starting.
+- **DFlash2 and Vision.** Add a matching draft to the profile for speculative decoding. With a vision projector, send images to the same chat endpoint you use for text.
 
-[Qwen4 setup](docs/SERVER_SETUP.md#qwen4-35b-a3b-in-strata) · [Thinking controls](docs/SERVER_SETUP.md#thinking-controls) · [Resume a chat with the SSD cache](docs/SERVER_SETUP.md#ssd-prompt-cache) · [Set up Muse Glimmer 1.5](docs/SERVER_SETUP.md#muse-glimmer-15) · [Check sampling settings](docs/SERVER_SETUP.md#sampling-defaults)
+[Set up Muse Glimmer on Strata](docs/SERVER_SETUP.md#muse-glimmer-with-strata) · [Qwen4 setup](docs/SERVER_SETUP.md#qwen4-35b-a3b-in-strata) · [Thinking controls](docs/SERVER_SETUP.md#thinking-controls) · [Resume a chat with the SSD cache](docs/SERVER_SETUP.md#ssd-prompt-cache) · [Set up Muse Glimmer 1.5](docs/SERVER_SETUP.md#muse-glimmer-15) · [Check sampling settings](docs/SERVER_SETUP.md#sampling-defaults)
 
 ## Quick start
 
@@ -36,7 +36,7 @@ Portable bundles are available for [Windows x64](https://github.com/WaveboSF/Tur
 
 **Need help setting up a server?** In QLauncher, open **More → First steps** and copy the included prompt into your preferred AI assistant. Setting up compatible server builds, accelerators, models and profiles can be complex; the prompt helps the assistant guide you through your platform and verify the result. Review commands before running them, and do not share passwords, API keys or identifying local paths. The same guide and prompt are available in [Server setup and prompt](docs/SERVER_SETUP.md).
 
-1. Install the package for your operating system from the table above. On Linux you can also run `sudo apt install ./TurboQuant_QLauncher-Linux-1.92-amd64.deb` from the download directory.
+1. Install the package for your operating system from the table above. On Linux you can also run `sudo apt install ./TurboQuant_QLauncher-Linux-1.93-amd64.deb` from the download directory.
 2. Open **TurboQuant QLauncher** from the Windows desktop or Start menu, from the Linux application menu, or from Applications on macOS. The Linux launcher adds a desktop shortcut on first launch when a desktop folder is available.
 3. Get a compatible inference engine and model. For llama.cpp you need a server build and a GGUF model. [Server builds](#get-a-llama-server-build) · [GGUF models](https://huggingface.co/models?search=GGUF)
 4. Open **Setup**. Add your model folder under **Models**, choose the server or profile under **Runtime**, and select **Save settings**.
@@ -48,7 +48,7 @@ The Windows installer shows progress while it installs the program and shortcuts
 
 ## Get a llama-server build
 
-For Muse Glimmer 1.5 with DFlash2, use [llama.cpp b13489](https://github.com/ggml-org/llama.cpp/releases/tag/b13489) or a compatible build. See the [CHiPS and INT4 file lists](docs/SERVER_SETUP.md#muse-glimmer-15).
+For Muse Glimmer 1.5 with DFlash2 on llama.cpp, use [llama.cpp b13489](https://github.com/ggml-org/llama.cpp/releases/tag/b13489) or a compatible build. See the [CHiPS and INT4 file lists](docs/SERVER_SETUP.md#muse-glimmer-15).
 
 **Earlier server checks.** During the 1.84 release on 10–11 December 2026, llama.cpp b13146 served local chats with Qwen3.8-27B on Linux (CUDA), Cyber-Tiel-Coder-35B Q6 on Apple Silicon (Metal) and Qwen3.5-4B Q8_0 on Windows (CUDA). The Windows build needed a small parser compatibility patch for MSVC 14.38. The Linux and macOS builds used the upstream source as tagged. Server updates can change launch options, model loading and vision projector support. Record the model, server build and accelerator that work together, then repeat a short chat after an update. [llama.cpp b13146 pre-release](https://github.com/ggml-org/llama.cpp/releases/tag/b13146)
 
@@ -75,8 +75,8 @@ Choose **llama.cpp** for upstream builds or **TurboQuant** for compatible forks.
 - Choose **llama.cpp**, **TurboQuant**, **Flash-Next / Strata**, or **Xolotl** for compatible models and profiles.
 - **Comb.GPU** can distribute one model across compatible NVIDIA GPUs with a supporting llama.cpp server or Flash-Next / Strata profile. Strata can also use system RAM for model experts. The memory available on each device matters.
 - Editable context, supported KV-cache choices, model switching, server status, optional Autoload and benchmarking with compatible tools.
-- **DFlash2 for Muse Glimmer 1.5** uses the matching draft through a compatible llama.cpp server.
-- **DFlash2 for Ripple** requires a separate [Q4 draft GGUF](https://huggingface.co/ashbash/Ripple-65B-Preview-DFlash2-GGUF) and a `ql-dflash-fit` helper built for your exact CUDA server version. The 1.92 packages do not include that helper.
+- **DFlash2 for Muse Glimmer 1.5** uses the matching draft through a compatible llama.cpp server or a Strata Glimmer profile.
+- **DFlash2 for Ripple** requires a separate [Q4 draft GGUF](https://huggingface.co/ashbash/Ripple-65B-Preview-DFlash2-GGUF) and a `ql-dflash-fit` helper built for your exact CUDA server version. The 1.93 packages do not include that helper.
 - Text and Vision controls for separately configured compatible models. **More** offers model searches; **Credits / Licenses** shows acknowledgements and notices.
 
 For Strata, follow the [Strata installation instructions](https://github.com/Niko1221/Strata) and configure its executable and the compatible model profile under **Setup → Runtime**. Strata and its models have their own requirements and licenses.

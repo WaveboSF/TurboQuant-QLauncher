@@ -8,7 +8,7 @@ QLauncher manages a compatible inference server. Install a server and obtain a m
 | --- | --- |
 | A supported GGUF model | An official [llama.cpp release](https://github.com/ggml-org/llama.cpp/releases) with `llama-server`, or a build from its [source repository](https://github.com/ggml-org/llama.cpp). |
 | A model for a particular TurboQuant fork | That fork's own source and instructions. Check the model, cache formats and platform before building. |
-| A supported Qwen4, Flash-Next, Inkling or Ling profile | The [Strata project](https://github.com/Niko1221/Strata) and the engine and files for that model. A `.strata` file needs its matching engine and profile. |
+| A supported Muse Glimmer, Qwen4, Flash-Next, Inkling or Ling profile | The [Strata project](https://github.com/Niko1221/Strata) and the engine and files for that model. A `.strata` file needs its matching engine and profile. |
 | Apple Silicon and an MLX model | [oMLX](https://github.com/jundot/omlx) or [Osaurus](https://github.com/osaurus-ai/osaurus); Osaurus also runs JANG packages. MLX and GGUF are different formats. |
 | A Qwen, Inkling-2, MiniMax or GLM-5-Next model for tqLLM | [tqLLM](https://github.com/turbo-tan/tqllm) (`tqserve`), on NVIDIA GPUs or Apple Silicon. |
 | A Safetensors model on an NVIDIA GPU (Linux, Windows) | [SGLang](https://github.com/sgl-project/sglang) or [vLLM](https://github.com/vllm-project/vllm), installed natively, in Python, as a local Docker image or (Windows) in WSL. |
@@ -50,7 +50,7 @@ Muse Glimmer 1.5 uses named levels such as **Low**. These describe reasoning eff
 
 ## Sampling defaults
 
-QLauncher 1.92 applies presets when it recognizes a supported model file. For llama.cpp Text and Vision servers these can include temperature, top-p, top-k, min-p, presence penalty and repetition penalty. Values can differ between thinking and non-thinking modes. If the mode is undetermined, the launcher leaves conflicting values to the runtime. An unmatched model keeps its runtime defaults.
+QLauncher 1.93 applies presets when it recognizes a supported model file. For llama.cpp Text and Vision servers these can include temperature, top-p, top-k, min-p, presence penalty and repetition penalty. Values can differ between thinking and non-thinking modes. If the mode is undetermined, the launcher leaves conflicting values to the runtime. An unmatched model keeps its runtime defaults.
 
 1. Select the model and check the values displayed by the launcher. Explicit server flags and environment settings take priority over a preset.
 2. Start the server. For llama.cpp, check `default_generation_settings.params` at the local server's `/props` endpoint when available.
@@ -60,9 +60,19 @@ For Strata and oMLX, QLauncher quick chat can supply missing values while respec
 
 ## Muse Glimmer 1.5
 
+### Muse Glimmer with Strata
+
+1. Install [Strata](https://github.com/Niko1221/Strata) separately. Use Strata Control and the Glimmer engine for CUDA or Metal. The tests for this release used Control 0.1.92 and Glimmer 0.1.91.
+2. In Control, prepare a profile for your Muse Glimmer 1.5 GGUF with its exported tokenizer. In the profile’s `args` list, supply `--model` and a positive `--ctx`. Add `--draft` for DFlash2 and `--mmproj` for images as needed. Use absolute file paths and put each flag and value in separate entries.
+3. Add the GGUF folder under **Setup → Models**. Under **Setup → Runtime → Flash-Next / Strata**, set up Strata Control and choose **Muse Glimmer profile JSON**. Keep only trusted profiles in its folder. QLauncher can also match other profiles there that use the same engine.
+4. Select **Flash-Next / Strata**, rescan models, choose the Muse card and one GPU, then press **Start**. Begin with a short context and a text prompt. The DFlash2 indicator reflects the selected profile. To change the draft, edit the profile in Control.
+5. On a **Vision** card, send an image to the main server via `/v1/chat/completions`. Leave the separate Vision service off for this setup.
+
+### Muse Glimmer with llama.cpp
+
 Choose **llama.cpp** and keep each model family in its own folder. Select a main model in QLauncher. Leave the projector and draft beside it with their original filenames.
 
-### CHiPS Abliterated
+#### CHiPS Abliterated
 
 Download one or both [CHiPS main models](https://huggingface.co/Kujirachan/Muse-Glimmer-1.5-30B-CHiPS-Abliterated-GGUF) and the [matching Unsloth companion files](https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF). One copy of the Q4_K_M projector and draft serves both target models.
 
@@ -75,7 +85,7 @@ Download one or both [CHiPS main models](https://huggingface.co/Kujirachan/Muse-
 
 Select **Low** for a short test. Start at 32,768 tokens if memory allows. The Q6 target, draft, projector and context must all fit. Reduce the context or use a compatible combined GPU configuration if a single GPU runs out of memory. For a comparison, turn DFlash2 off and repeat the same request.
 
-### Original INT4
+#### Original INT4
 
 Use the [official INT4 GGUF files](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF). Keep the original filenames in one model directory.
 
@@ -85,13 +95,13 @@ Use the [official INT4 GGUF files](https://huggingface.co/meta-models/Muse-Glimm
 | `mmproj-Muse-Glimmer-1.5-30B-INT4.gguf` | Matching projector required for both Text and Vision. |
 | `dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf` | Matching draft required when DFlash2 is on. |
 
-### Start either variant
+#### Start either variant
 
 Use a server build that supports the 1.5 projector and native `draft-dflash2`. [llama.cpp b13489](https://github.com/ggml-org/llama.cpp/releases/tag/b13489) was tested with these files on Linux CUDA and Apple Silicon Metal. If the model is missing from an MLX view, switch to **llama.cpp**, select the compatible build and rescan the model folder.
 
 A fresh Muse profile uses **Xhigh** and enables **DFlash2**. Try **Low** for short conversations. Without a draft, turn DFlash2 off before starting. The projector is still required. Start with a modest context and try one short text request. If your server returns draft statistics, look for accepted draft tokens to confirm that speculation is working. Compare response times with your own prompts and hardware.
 
-### Check memory on two RTX cards
+#### Check memory on two RTX cards
 
 Select **Comb.GPU** and hover over the meter to see each card’s estimated share and available memory. The estimate leaves 1 GiB of headroom on each card. The meter reflects the card with less headroom after that reserve. If you see **Check GPU split**, try a smaller context or free memory on the constrained card. The start check uses the server’s memory probe when available.
 
