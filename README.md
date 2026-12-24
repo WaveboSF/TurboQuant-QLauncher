@@ -4,7 +4,7 @@ TurboQuant QLauncher is a native Rust desktop app for running local LLMs on Linu
 
 Run GGUF models with CUDA or Metal. On Apple Silicon, open **Runtimes** and choose **oMLX** or **Osaurus** for MLX models.
 
-**[Download QLauncher 1.93](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/tag/v1.93)** · [Server setup and prompt](docs/SERVER_SETUP.md) · [Version history](CHANGELOG.md)
+**[Download QLauncher 1.93](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/tag/v1.93)** · [Tested servers and models](#tested-servers-and-models) · [Server setup and prompt](docs/SERVER_SETUP.md) · [Version history](CHANGELOG.md)
 
 ![QLauncher 1.87 on Linux with Muse Glimmer selected above an enlarged Runtimes menu. The oMLX and Osaurus entries are available on Apple Silicon.](docs/qlauncher-runtimes.png)
 
@@ -24,6 +24,29 @@ Portable bundles are available for [Windows x64](https://github.com/WaveboSF/Tur
 - **DFlash2 and Vision.** Add a matching draft to the profile for speculative decoding. With a vision projector, send images to the same chat endpoint you use for text.
 
 [Set up Muse Glimmer on Strata](docs/SERVER_SETUP.md#muse-glimmer-with-strata) · [Qwen4 setup](docs/SERVER_SETUP.md#qwen4-35b-a3b-in-strata) · [Thinking controls](docs/SERVER_SETUP.md#thinking-controls) · [Resume a chat with the SSD cache](docs/SERVER_SETUP.md#ssd-prompt-cache) · [Set up Muse Glimmer 1.5](docs/SERVER_SETUP.md#muse-glimmer-15) · [Check sampling settings](docs/SERVER_SETUP.md#sampling-defaults)
+
+## Tested servers and models
+
+### Available in QLauncher 1.93
+
+These combinations passed text and image checks on **Linux with NVIDIA CUDA** and **macOS on Apple Silicon**. Install the server, model and matching companion files separately.
+
+| Model | Server | Setup |
+| --- | --- | --- |
+| Muse Glimmer 1.5 30B CHiPS Abliterated, UD-Q4_K_XL or UD-Q6_K_XL | [llama.cpp b13489](https://github.com/ggml-org/llama.cpp/releases/tag/b13489) | Use the [1.5 projector and optional DFlash2 draft](docs/SERVER_SETUP.md#chips-abliterated). |
+| Muse Glimmer 1.5 30B CHiPS Q4 or Q6 | Strata Control 0.1.92 with Glimmer 0.1.91 | Select the [Muse Glimmer profile](docs/SERVER_SETUP.md#muse-glimmer-with-strata). Send images to the main chat endpoint. |
+| Qwen4-35B-A3B SC117 GSQ-RCO IQ3_XXS | Strata Q4 Lite (0.1.89 on Linux) | Select the [Qwen4 GGUF profile](docs/SERVER_SETUP.md#qwen4-35b-a3b-in-strata) and use the matching BF16 projector for images. |
+
+- **Other Muse Glimmer variants on Strata.** INT4 and GSQ IQ3_S also passed on Linux. AtomicChat Q4_K_M passed on Apple Silicon with DFlash2 off.
+- **SC117 on Apple Silicon.** Disabling both MTP and suffix drafting improved accuracy in a long-text check.
+- **DeepSeek V4.1 Flash 1214 on Linux.** Open **Runtimes → Maya**. [Server setup](docs/SERVER_SETUP.md) lists the supported Maya-S, Megazord and GSQ-RCO variants.
+
+### Linux server tests · 24 December 2026
+
+- **[llama.cpp b13689](https://github.com/ggml-org/llama.cpp/releases/tag/b13689)** answered short text prompts with Huihui Qwen3.5-4B Abliterated Q6_K and GLM-5.4 Mix-284G (`glm-loop`). We ran `llama-server` directly. For GLM we kept all seven shards together and used `--load-mode mmap`, `--cpu-moe`, `--moe-cache-mib 8192` and `--reasoning-budget 0`.
+- **[Abyss 1.3.296](https://github.com/zephel01/Abyss/releases/tag/v1.3.296)** answered the same GLM prompt in a development build of QLauncher. **The published 1.93 packages do not include an Abyss menu entry.**
+
+Both GLM tests used a 2,048-token context and one NVIDIA GPU. Even a short exchange involved heavy SSD reads. These checks cover basic text generation only.
 
 ## Quick start
 
