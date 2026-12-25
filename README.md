@@ -1,35 +1,35 @@
 # TurboQuant QLauncher
 
-TurboQuant QLauncher is a native Rust desktop app for running local LLMs on Linux, Windows and Apple Silicon Macs. Switch server builds and benchmark compatible models from one window. QLauncher supports llama.cpp, TurboQuant, Flash-Next / Strata and Xolotl.
+TurboQuant QLauncher is a native Rust desktop app for running local LLMs on Linux, Windows and Apple Silicon Macs. Switch server builds and benchmark compatible models from one window. QLauncher supports llama.cpp, TurboQuant, Flash-Next / Strata and Xolotl. On Linux, **Runtimes → Abyss** also supports GLM-5.4 on a single NVIDIA GPU.
 
 Run GGUF models with CUDA or Metal. On Apple Silicon, open **Runtimes** and choose **oMLX** or **Osaurus** for MLX models.
 
-**[Download QLauncher 1.93](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/tag/v1.93)** · [Tested servers and models](#tested-servers-and-models) · [Server setup and prompt](docs/SERVER_SETUP.md) · [Version history](CHANGELOG.md)
+**[Download QLauncher 1.94](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/tag/v1.94)** · [Tested servers and models](#tested-servers-and-models) · [Server setup and prompt](docs/SERVER_SETUP.md) · [Version history](CHANGELOG.md)
 
 ![QLauncher 1.87 on Linux with Muse Glimmer selected above an enlarged Runtimes menu. The oMLX and Osaurus entries are available on Apple Silicon.](docs/qlauncher-runtimes.png)
 
 | Platform | Download | Installation |
 | --- | --- | --- |
-| Windows x64 | [Windows installer (.msi)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.93/TurboQuant_QLauncher-Windows-1.93-Setup-x64.msi) | Open the MSI, choose the program folder, and select **Install** or **Update**. |
-| Linux x86-64 (Ubuntu 24.04 or a compatible DEB distribution, glibc 2.39+) | [Linux package (.deb)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.93/TurboQuant_QLauncher-Linux-1.93-amd64.deb) | Open the DEB in your package manager and select **Install**. |
-| macOS Apple Silicon (macOS 27.0+) | [Mac setup (.zip)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.93/TurboQuant_QLauncher-macOS-1.93-AppleSilicon-Setup.zip) · [Mac app (.zip)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.93/TurboQuant_QLauncher-macOS-1.93-AppleSilicon.zip) | Unzip and open Setup, or move the app to Applications. Both are ad-hoc signed and are not notarized. |
+| Windows x64 | [Windows installer (.msi)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.94/TurboQuant_QLauncher-Windows-1.94-Setup-x64.msi) | Open the MSI, choose the program folder, and select **Install** or **Update**. |
+| Linux x86-64 (Ubuntu 24.04 or a compatible DEB distribution, glibc 2.39+) | [Linux package (.deb)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.94/TurboQuant_QLauncher-Linux-1.94-amd64.deb) | Open the DEB in your package manager and select **Install**. |
+| macOS Apple Silicon (macOS 27.0+) | [Mac setup (.zip)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.94/TurboQuant_QLauncher-macOS-1.94-AppleSilicon-Setup.zip) · [Mac app (.zip)](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.94/TurboQuant_QLauncher-macOS-1.94-AppleSilicon.zip) | Unzip and open Setup, or move the app to Applications. Both are ad-hoc signed and are not notarized. |
 
-Linux also offers an optional [per-user setup](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.93/TurboQuant_QLauncher-Linux-1.93-User-Setup-x86_64.run), independent of the DEB package. Both use the same per-user settings.
+Linux also offers an optional [per-user setup](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.94/TurboQuant_QLauncher-Linux-1.94-User-Setup-x86_64.run), independent of the DEB package. Both use the same per-user settings.
 
-Portable bundles are available for [Windows x64](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.93/TurboQuant_QLauncher-Windows-1.93.zip) and [Linux x86-64](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.93/TurboQuant_QLauncher-Linux-1.93.tar.gz). The [SHA-256 manifest](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.93/SHA256SUMS-1.93) covers all seven packages. Install models and inference servers separately.
+Portable bundles are available for [Windows x64](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.94/TurboQuant_QLauncher-Windows-1.94.zip) and [Linux x86-64](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.94/TurboQuant_QLauncher-Linux-1.94.tar.gz). The [SHA-256 manifest](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/download/v1.94/SHA256SUMS-1.94) covers all seven packages. Install models and inference servers separately.
 
-## What's new in 1.93
+## What's new in 1.94
 
-- **Muse Glimmer 1.5 on Strata.** Choose a Strata Control profile to run a compatible Muse GGUF on one NVIDIA GPU or on Apple Silicon. QLauncher checks the model, tokenizer and companion files before starting.
-- **DFlash2 and Vision.** Add a matching draft to the profile for speculative decoding. With a vision projector, send images to the same chat endpoint you use for text.
+- **NemoChonk on Strata.** Select a dedicated profile for a Nano 95B native pack or a supported GSQ-RCO GGUF. With the matching vision encoder, you can send images to the same chat as text. The model list keeps draft and vision files with the main model.
+- **Abyss on Linux.** Choose **Runtimes → Abyss** to run a prepared GLM-5.4 model from SSD on one NVIDIA GPU. This text-only route needs a separate runtime and an offline index. Start with **Ctx Auto** (2,048 tokens).
 
-[Set up Muse Glimmer on Strata](docs/SERVER_SETUP.md#muse-glimmer-with-strata) · [Qwen4 setup](docs/SERVER_SETUP.md#qwen4-35b-a3b-in-strata) · [Thinking controls](docs/SERVER_SETUP.md#thinking-controls) · [Resume a chat with the SSD cache](docs/SERVER_SETUP.md#ssd-prompt-cache) · [Set up Muse Glimmer 1.5](docs/SERVER_SETUP.md#muse-glimmer-15) · [Check sampling settings](docs/SERVER_SETUP.md#sampling-defaults)
+[NemoChonk setup](docs/SERVER_SETUP.md#nemochonk-on-strata) · [Abyss setup](docs/SERVER_SETUP.md#glm-54-with-abyss) · [Muse Glimmer setup](docs/SERVER_SETUP.md#muse-glimmer-with-strata) · [Qwen4 setup](docs/SERVER_SETUP.md#qwen4-35b-a3b-in-strata)
 
 ## Tested servers and models
 
-### Available in QLauncher 1.93
+### NVIDIA and Apple Silicon
 
-These combinations passed text and image checks on **Linux with NVIDIA CUDA** and **macOS on Apple Silicon**. Install the server, model and matching companion files separately.
+The following combinations passed earlier text and image checks on **Linux with NVIDIA CUDA** and **macOS on Apple Silicon**. Results depend on the exact server build, profile and weights. Install the server, model and matching companion files separately.
 
 | Model | Server | Setup |
 | --- | --- | --- |
@@ -41,12 +41,16 @@ These combinations passed text and image checks on **Linux with NVIDIA CUDA** an
 - **SC117 on Apple Silicon.** Disabling both MTP and suffix drafting improved accuracy in a long-text check.
 - **DeepSeek V4.1 Flash 1214 on Linux.** Open **Runtimes → Maya**. [Server setup](docs/SERVER_SETUP.md) lists the supported Maya-S, Megazord and GSQ-RCO variants.
 
-### Linux server tests · 24 December 2026
+### Linux with NVIDIA CUDA
+
+- **NemoChonk Nano 95B A7B, Abiray GSQ-RCO IQ3_XXS.** QLauncher 1.94 passed a short text test and read three details from a screenshot using Strata Control 0.1.92 and NCX 0.1.91 on one RTX 5090. The profile used 8,192 tokens, GPU vision and DMTP-5.
+- **GLM-5.4 Mix-284G on [Abyss 1.3.296](https://github.com/zephel01/Abyss/releases/tag/v1.3.296).** A short text exchange at 2,048 tokens passed using all seven shards in a development build of the adapter now available under **Runtimes → Abyss**. Even a short exchange can involve heavy SSD reads.
+
+### Standalone server checks
 
 - **[llama.cpp b13689](https://github.com/ggml-org/llama.cpp/releases/tag/b13689)** answered short text prompts with Huihui Qwen3.5-4B Abliterated Q6_K and GLM-5.4 Mix-284G (`glm-loop`). We ran `llama-server` directly. For GLM we kept all seven shards together and used `--load-mode mmap`, `--cpu-moe`, `--moe-cache-mib 8192` and `--reasoning-budget 0`.
-- **[Abyss 1.3.296](https://github.com/zephel01/Abyss/releases/tag/v1.3.296)** answered the same GLM prompt in a development build of QLauncher. **The published 1.93 packages do not include an Abyss menu entry.**
 
-Both GLM tests used a 2,048-token context and one NVIDIA GPU. Even a short exchange involved heavy SSD reads. These checks cover basic text generation only.
+This standalone GLM test used a 2,048-token context and one NVIDIA GPU. For a first run in QLauncher, open **More → First steps** and follow the instructions for your chosen runtime.
 
 ## Quick start
 
@@ -57,9 +61,9 @@ Both GLM tests used a 2,048-token context and one NVIDIA GPU. Even a short excha
 
 </details>
 
-**Need help setting up a server?** In QLauncher, open **More → First steps** and copy the included prompt into your preferred AI assistant. Setting up compatible server builds, accelerators, models and profiles can be complex; the prompt helps the assistant guide you through your platform and verify the result. Review commands before running them, and do not share passwords, API keys or identifying local paths. The same guide and prompt are available in [Server setup and prompt](docs/SERVER_SETUP.md).
+**Need help setting up a server?** Open **More → First steps → Copy AI setup prompt**. Paste it into an assistant you already use, describe your hardware and pick one model to test. Review each command before running it. Keep credentials and identifying local paths private. You can also use the [online setup prompt](docs/SERVER_SETUP.md#a-prompt-for-an-ai-assistant).
 
-1. Install the package for your operating system from the table above. On Linux you can also run `sudo apt install ./TurboQuant_QLauncher-Linux-1.93-amd64.deb` from the download directory.
+1. Install the package for your operating system from the table above. On Linux you can also run `sudo apt install ./TurboQuant_QLauncher-Linux-1.94-amd64.deb` from the download directory.
 2. Open **TurboQuant QLauncher** from the Windows desktop or Start menu, from the Linux application menu, or from Applications on macOS. The Linux launcher adds a desktop shortcut on first launch when a desktop folder is available.
 3. Get a compatible inference engine and model. For llama.cpp you need a server build and a GGUF model. [Server builds](#get-a-llama-server-build) · [GGUF models](https://huggingface.co/models?search=GGUF)
 4. Open **Setup**. Add your model folder under **Models**, choose the server or profile under **Runtime**, and select **Save settings**.
@@ -99,7 +103,7 @@ Choose **llama.cpp** for upstream builds or **TurboQuant** for compatible forks.
 - **Comb.GPU** can distribute one model across compatible NVIDIA GPUs with a supporting llama.cpp server or Flash-Next / Strata profile. Strata can also use system RAM for model experts. The memory available on each device matters.
 - Editable context, supported KV-cache choices, model switching, server status, optional Autoload and benchmarking with compatible tools.
 - **DFlash2 for Muse Glimmer 1.5** uses the matching draft through a compatible llama.cpp server or a Strata Glimmer profile.
-- **DFlash2 for Ripple** requires a separate [Q4 draft GGUF](https://huggingface.co/ashbash/Ripple-65B-Preview-DFlash2-GGUF) and a `ql-dflash-fit` helper built for your exact CUDA server version. The 1.93 packages do not include that helper.
+- **DFlash2 for Ripple** requires a separate [Q4 draft GGUF](https://huggingface.co/ashbash/Ripple-65B-Preview-DFlash2-GGUF) and a `ql-dflash-fit` helper built for your exact CUDA server version. The 1.94 packages do not include that helper.
 - Text and Vision controls for separately configured compatible models. **More** offers model searches; **Credits / Licenses** shows acknowledgements and notices.
 
 For Strata, follow the [Strata installation instructions](https://github.com/Niko1221/Strata) and configure its executable and the compatible model profile under **Setup → Runtime**. Strata and its models have their own requirements and licenses.
@@ -107,6 +111,8 @@ For Strata, follow the [Strata installation instructions](https://github.com/Nik
 For Inkling with [Xolotl](https://github.com/Indras-Mirror/Xolotl), install Xolotl separately and configure its executable, source folder, and a compatible profile under **Setup → Runtime**. See `docs/XOLOTL.md` in the installed application files. This integration was tested on Linux; Windows support has not yet been verified.
 
 ## Credits and licenses
+
+Thanks to the [Abyss project](https://github.com/zephel01/Abyss) for the GLM-5.4 runtime. QLauncher uses a separately installed copy.
 
 Thank you to [Indras-Mirror and the Xolotl contributors](https://github.com/Indras-Mirror/Xolotl) for Xolotl and its Inkling engine.
 

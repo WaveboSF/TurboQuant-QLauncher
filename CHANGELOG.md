@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.94
+
+- **NemoChonk on Strata.** Select a dedicated profile for a Nano 95B native pack or a supported GSQ-RCO GGUF. With the matching vision encoder, you can send images to the same chat as text. The model list keeps draft and vision files with the main model.
+- **Abyss on Linux.** Choose **Runtimes → Abyss** to run a prepared GLM-5.4 model from SSD on one NVIDIA GPU. This text-only route needs a separate runtime and an offline index. Start with **Ctx Auto** (2,048 tokens).
+- **Setup checks.** QLauncher checks the selected model, tokenizer, profile and companion files before starting. **More → First steps** and its copyable setup prompt cover both new routes.
+
+[NemoChonk setup](docs/SERVER_SETUP.md#nemochonk-on-strata) · [Abyss setup](docs/SERVER_SETUP.md#glm-54-with-abyss)
+
 ## 1.93
 
 - **Muse Glimmer 1.5 on Strata.** Choose a Strata Control profile to run a compatible Muse GGUF on one NVIDIA GPU or on Apple Silicon. QLauncher checks the model, tokenizer and companion files before starting.
