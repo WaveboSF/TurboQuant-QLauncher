@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.95
+
+- **GPU memory estimates when switching models.** With llama.cpp on NVIDIA GPUs, QLauncher now accounts for the VRAM the running model would release on each card. This also applies when moving from one GPU to **Comb.GPU**.
+- **Current and projected memory.** The active row shows free VRAM now. Other rows show **after switch** when QLauncher can estimate how much memory will become available. Hover over the meter for the breakdown.
+- **Fallback for missing or stale readings.** QLauncher uses the current free VRAM when it cannot read the model process reliably. Starting a model still runs the server's memory check where supported.
+
+[Reading the memory meter](docs/SERVER_SETUP.md#check-memory-on-two-rtx-cards)
+
 ## 1.94
 
 - **NemoChonk on Strata.** Select a dedicated profile for a Nano 95B native pack or a supported GSQ-RCO GGUF. With the matching vision encoder, you can send images to the same chat as text. The model list keeps draft and vision files with the main model.
@@ -34,7 +42,7 @@
 - **Resume long chats after a restart.** When your chat client resends the conversation, the primary llama.cpp server can reuse prompt data saved on disk. The optional SSD cache starts with a 12 GiB limit per profile. It is off by default because cache files can contain readable chat text.
 - **Check both GPUs before loading Muse Glimmer.** With two RTX cards, hover over the **Comb.GPU** meter to see the estimate, free memory and 1 GiB reserve for each card. **Check GPU split** means one card may run short even when the total looks sufficient.
 
-In one [Linux restart test](https://github.com/WaveboSF/TurboQuant-QLauncher/releases/tag/v1.90) with CHiPS Q6 at 512,000 tokens, the server reused 510,969 tokens and processed 23 new ones. The first follow-up took 13.63 seconds from opening QLauncher to receiving the answer, including 4.43 seconds after the server was ready. Timings depend on the model, hardware and conversation.
+In one Linux restart test with CHiPS Q6 at 512,000 tokens, the server reused 510,969 tokens and processed 23 new ones. The first follow-up took 13.63 seconds from opening QLauncher to receiving the answer, including 4.43 seconds after the server was ready. Timings depend on the model, hardware and conversation.
 
 ## 1.89
 

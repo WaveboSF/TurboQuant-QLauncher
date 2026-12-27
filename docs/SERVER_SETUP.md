@@ -89,7 +89,7 @@ Muse Glimmer 1.5 uses named levels such as **Low**. These describe reasoning eff
 
 ## Sampling defaults
 
-QLauncher 1.94 applies presets when it recognizes a supported model file. For llama.cpp Text and Vision servers these can include temperature, top-p, top-k, min-p, presence penalty and repetition penalty. Values can differ between thinking and non-thinking modes. If the mode is undetermined, the launcher leaves conflicting values to the runtime. An unmatched model keeps its runtime defaults.
+QLauncher 1.95 applies presets when it recognizes a supported model file. For llama.cpp Text and Vision servers these can include temperature, top-p, top-k, min-p, presence penalty and repetition penalty. Values can differ between thinking and non-thinking modes. If the mode is undetermined, the launcher leaves conflicting values to the runtime. An unmatched model keeps its runtime defaults.
 
 1. Select the model and check the values displayed by the launcher. Explicit server flags and environment settings take priority over a preset.
 2. Start the server. For llama.cpp, check `default_generation_settings.params` at the local server's `/props` endpoint when available.
@@ -141,6 +141,10 @@ Use a server build that supports the 1.5 projector and native `draft-dflash2`. [
 A fresh Muse profile uses **Xhigh** and enables **DFlash2**. Try **Low** for short conversations. Without a draft, turn DFlash2 off before starting. The projector is still required. Start with a modest context and try one short text request. If your server returns draft statistics, look for accepted draft tokens to confirm that speculation is working. Compare response times with your own prompts and hardware.
 
 #### Check memory on two RTX cards
+
+With llama.cpp on NVIDIA GPUs, the active model shows how much VRAM is free now. When you select another model or switch to **Comb.GPU**, look for **after switch**. QLauncher adds the memory the current model process would release on each card to the free memory on that card. Hover over the meter to see the breakdown.
+
+For example, if a card has 12 GiB free and the running model holds 8 GiB on it, the estimate is about 20 GiB after switching. If process readings are missing or stale, QLauncher uses the 12 GiB currently free. Other applications can change the available memory before the server starts.
 
 Select **Comb.GPU** and hover over the meter to see each card’s estimated share and available memory. The estimate leaves 1 GiB of headroom on each card. The meter reflects the card with less headroom after that reserve. If you see **Check GPU split**, try a smaller context or free memory on the constrained card. The start check uses the server’s memory probe when available.
 
