@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.96
+
+- **Thinking controls.** QLauncher checks the model's chat template and the selected llama.cpp server. If the server lacks budget support, it skips **1536** and remembers your choice for compatible builds.
+- **Live defaults.** After startup, compare the model preset and your settings with the sampling values the server reports. Client requests can still override those defaults.
+- **More model presets.** The catalog now covers 73 entries, including additional Qwen4, Muse Glimmer 1.5 and NemoChonk variants.
+
+[Thinking controls](docs/SERVER_SETUP.md#thinking-controls) · [Sampling defaults](docs/SERVER_SETUP.md#sampling-defaults)
+
 ## 1.95
 
 - **GPU memory estimates when switching models.** With llama.cpp on NVIDIA GPUs, QLauncher now accounts for the VRAM the running model would release on each card. This also applies when moving from one GPU to **Comb.GPU**.

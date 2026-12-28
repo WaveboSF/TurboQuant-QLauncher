@@ -73,7 +73,7 @@ The [llama.cpp disk prompt cache](https://github.com/ggml-org/llama.cpp/blob/b4d
 
 ## Thinking controls
 
-Select a llama.cpp text model and click **Thinking** to cycle through three settings.
+Select a llama.cpp text model and click **Thinking**. The available choices depend on the chat template and server build. **Runtime** leaves the choice to the template when QLauncher cannot identify a supported switch.
 
 | Setting | What happens when you press Start |
 | --- | --- |
@@ -89,7 +89,9 @@ Muse Glimmer 1.5 uses named levels such as **Low**. These describe reasoning eff
 
 ## Sampling defaults
 
-QLauncher 1.95 applies presets when it recognizes a supported model file. For llama.cpp Text and Vision servers these can include temperature, top-p, top-k, min-p, presence penalty and repetition penalty. Values can differ between thinking and non-thinking modes. If the mode is undetermined, the launcher leaves conflicting values to the runtime. An unmatched model keeps its runtime defaults.
+After the server reaches **Ready**, compare the preset and your saved choices with the defaults reported by the running server. Check again after changing server builds. A server may accept a reasoning budget at startup without reporting the numeric value in its defaults.
+
+QLauncher 1.96 applies presets when it recognizes a supported model file. For llama.cpp Text and Vision servers these can include temperature, top-p, top-k, min-p, presence penalty and repetition penalty. Values can differ between thinking and non-thinking modes. If the mode is undetermined, the launcher leaves conflicting values to the runtime. An unmatched model keeps its runtime defaults.
 
 1. Select the model and check the values displayed by the launcher. Explicit server flags and environment settings take priority over a preset.
 2. Start the server. For llama.cpp, check `default_generation_settings.params` at the local server's `/props` endpoint when available.
