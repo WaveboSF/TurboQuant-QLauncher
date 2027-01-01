@@ -91,7 +91,7 @@ Muse Glimmer 1.5 uses named levels such as **Low**. These describe reasoning eff
 
 After the server reaches **Ready**, compare the preset and your saved choices with the defaults reported by the running server. Check again after changing server builds. A server may accept a reasoning budget at startup without reporting the numeric value in its defaults.
 
-QLauncher 1.96 applies presets when it recognizes a supported model file. For llama.cpp Text and Vision servers these can include temperature, top-p, top-k, min-p, presence penalty and repetition penalty. Values can differ between thinking and non-thinking modes. If the mode is undetermined, the launcher leaves conflicting values to the runtime. An unmatched model keeps its runtime defaults.
+QLauncher 1.98 applies presets when it recognizes a supported model file. For llama.cpp Text and Vision servers these can include temperature, top-p, top-k, min-p, presence penalty and repetition penalty. Values can differ between thinking and non-thinking modes. If the mode is undetermined, the launcher leaves conflicting values to the runtime. An unmatched model keeps its runtime defaults.
 
 1. Select the model and check the values displayed by the launcher. Explicit server flags and environment settings take priority over a preset.
 2. Start the server. For llama.cpp, check `default_generation_settings.params` at the local server's `/props` endpoint when available.
@@ -110,6 +110,8 @@ For Strata and oMLX, QLauncher quick chat can supply missing values while respec
 5. On a **Vision** card, send an image to the main server via `/v1/chat/completions`. Leave the separate Vision service off for this setup.
 
 ### Muse Glimmer with llama.cpp
+
+**If QLauncher cannot estimate DFlash2 memory**, check the environment used to launch Muse. Remove the reported `LLAMA_ARG_OVERRIDE_TENSOR` or `LLAMA_ARG_LAZY_MODE` setting from that environment and restart the launcher. Keep overrides needed by other models in their own launch environments. If the estimate still exceeds available memory, reduce the context size.
 
 Choose **llama.cpp** and keep each model family in its own folder. Select a main model in QLauncher. Leave the projector and draft beside it with their original filenames.
 

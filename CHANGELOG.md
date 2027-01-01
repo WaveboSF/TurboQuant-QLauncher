@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.98
+
+- **Muse Glimmer 1.5 with DFlash2.** If a tensor override or lazy loading prevents a reliable memory estimate, QLauncher names the conflicting options. Clear them for Muse and retry. The memory check stays enabled.
+- **Model checks.** Start a text model, wait for **Ready**, then choose **More → Model checks** or press **Ctrl+Shift+D**. Test replies, streaming, the current thinking setting and tool-call formatting with local prompts. The check never executes a tool.
+- **Context and reply limits.** Compare model capacity, configured and loaded context, reply limits and the thinking budget separately. Unknown limits stay marked as unknown.
+
+The Windows installer and portable archive passed package checks. A native Windows launch test is still pending.
+
 ## 1.96
 
 - **Thinking controls.** QLauncher checks the model's chat template and the selected llama.cpp server. If the server lacks budget support, it skips **1536** and remembers your choice for compatible builds.
