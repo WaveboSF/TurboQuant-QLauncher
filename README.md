@@ -24,7 +24,7 @@ Portable bundles are available for [Windows x64](https://github.com/WaveboSF/Tur
 - **Model checks.** Start a text model, wait for **Ready**, then choose **More → Model checks** or press **Ctrl+Shift+D**. Test replies, streaming, the current thinking setting and tool-call formatting with local prompts. The check never executes a tool.
 - **Context and reply limits.** Compare model capacity, configured and loaded context, reply limits and the thinking budget separately. Unknown limits stay marked as unknown.
 
-The Windows installer and portable archive passed package checks. A native Windows launch test is still pending.
+**Windows x64 verified.** The MSI upgrade from 1.97 to 1.98 preserved the existing profile. QLauncher started from the desktop shortcut, loaded a model automatically, returned the correct answer to a test prompt and shut down cleanly. The portable ZIP passed package checks.
 
 [Diagnose Muse DFlash2](docs/SERVER_SETUP.md#muse-glimmer-with-llamacpp) · [Thinking controls](docs/SERVER_SETUP.md#thinking-controls) · [Sampling defaults](docs/SERVER_SETUP.md#sampling-defaults) · [How to read the memory meter](docs/SERVER_SETUP.md#check-memory-on-two-rtx-cards) · [NemoChonk setup](docs/SERVER_SETUP.md#nemochonk-on-strata) · [Abyss setup](docs/SERVER_SETUP.md#glm-54-with-abyss) · [Muse Glimmer setup](docs/SERVER_SETUP.md#muse-glimmer-with-strata) · [Qwen4 setup](docs/SERVER_SETUP.md#qwen4-35b-a3b-in-strata)
 

@@ -6,7 +6,7 @@
 - **Model checks.** Start a text model, wait for **Ready**, then choose **More → Model checks** or press **Ctrl+Shift+D**. Test replies, streaming, the current thinking setting and tool-call formatting with local prompts. The check never executes a tool.
 - **Context and reply limits.** Compare model capacity, configured and loaded context, reply limits and the thinking budget separately. Unknown limits stay marked as unknown.
 
-The Windows installer and portable archive passed package checks. A native Windows launch test is still pending.
+**Windows x64 verified.** The MSI upgrade from 1.97 to 1.98 preserved the existing profile. QLauncher started from the desktop shortcut, loaded a model automatically, returned the correct answer to a test prompt and shut down cleanly. The portable ZIP passed package checks.
 
 ## 1.96
 
